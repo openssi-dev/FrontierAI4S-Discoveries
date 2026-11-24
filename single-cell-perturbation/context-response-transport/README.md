@@ -12,7 +12,7 @@ python3 scripts/materialize.py "$METHOD" .artifacts/context-release
 bash .artifacts/context-release/infer.sh "$INPUT" .artifacts/context-predictions
 ```
 
-[Model files with checksums](assets.json)
+[Original package folder](https://huggingface.co/datasets/s42chen/sci-run/tree/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission) · [Direct model file links and checksums](assets.json)
 
 ## Train and test
 
@@ -28,3 +28,5 @@ bash .artifacts/context-refit/infer.sh "$INPUT" .artifacts/context-refit-predict
 ```
 
 The test script calls the task's relocated-package checker. The task's `run_loco.py` is available for leaving out an entire context and scoring on its development split.
+
+To exercise the complete code path on CPU with a generated fixture, run `python3 "$METHOD/smoke.py"`. It builds a fresh small model, predicts one request, and checks panel order and output counts.

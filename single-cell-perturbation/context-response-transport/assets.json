@@ -8,6 +8,7 @@
       "name": "README.md",
       "stored": {
         "bytes": 22068,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/README.md",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/README.md",
         "sha256": "160730b6bf9df4fd5c92d9445c1a9f64ad9b4acdf86a8f6b04da08a697a21ed5"
       }
@@ -18,6 +19,7 @@
       "name": "config.json",
       "stored": {
         "bytes": 1089,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/config.json",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/config.json",
         "sha256": "c678cb373baab57a6af300563dfddb092a9ad2b1f16abd33af3f9a8905c9d167"
       }
@@ -28,6 +30,7 @@
       "name": "infer.sh",
       "stored": {
         "bytes": 890,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/infer.sh",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/infer.sh",
         "sha256": "cf9722b8a6d3a3972ea1bcb02c9982be37779368e9fb717a3a6307923fef50c8"
       }
@@ -43,6 +46,7 @@
       "name": "model/model.json",
       "stored": {
         "bytes": 2665,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/model/model.json",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/model/model.json",
         "sha256": "4ca72d7e066b7125d6cfb274fcc49b550c21e70bfa204022349bb5bd05bed35e"
       }
@@ -58,6 +62,7 @@
       "name": "model/priors/dependency.tsv",
       "stored": {
         "bytes": 268258,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/model/priors/dependency.tsv",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/model/priors/dependency.tsv",
         "sha256": "4cee674200b3d9a2b780f4d4993369fd0fb7f916c05571a25b079400f25eba63"
       }
@@ -68,6 +73,7 @@
       "name": "model/priors/go_annotations.tsv.gz",
       "stored": {
         "bytes": 1970670,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/69/6978913c76ce27a46f9848abcef02168ce679854482234296a5c7e4f2cd6436e/go_annotations.tsv.gz",
         "path": "shared/package-files/69/6978913c76ce27a46f9848abcef02168ce679854482234296a5c7e4f2cd6436e/go_annotations.tsv.gz",
         "sha256": "6978913c76ce27a46f9848abcef02168ce679854482234296a5c7e4f2cd6436e"
       }
@@ -88,6 +94,7 @@
       "name": "model/tables/hct116/delta.npy",
       "stored": {
         "bytes": 695445320,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/16/166cb6b3fab6731f99de591264e223a4575a4485602bf1adeef6bbb0305bb5f6/delta.npy",
         "path": "shared/package-files/16/166cb6b3fab6731f99de591264e223a4575a4485602bf1adeef6bbb0305bb5f6/delta.npy",
         "sha256": "166cb6b3fab6731f99de591264e223a4575a4485602bf1adeef6bbb0305bb5f6"
       }
@@ -98,6 +105,7 @@
       "name": "model/tables/hct116/lowrank.npz",
       "stored": {
         "bytes": 13607270,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/39/393058170db824847018a8c20f0e1a98fd780db0285d4e57c638feceb06d1f09/lowrank.npz",
         "path": "shared/package-files/39/393058170db824847018a8c20f0e1a98fd780db0285d4e57c638feceb06d1f09/lowrank.npz",
         "sha256": "393058170db824847018a8c20f0e1a98fd780db0285d4e57c638feceb06d1f09"
       }
@@ -108,6 +116,7 @@
       "name": "model/tables/hct116/meta.npz",
       "stored": {
         "bytes": 4556334,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/43/437bdfb50fe3e9b5d5952ec586dca7e350e6c5d447a4b98c951f394453695ccf/meta.npz",
         "path": "shared/package-files/43/437bdfb50fe3e9b5d5952ec586dca7e350e6c5d447a4b98c951f394453695ccf/meta.npz",
         "sha256": "437bdfb50fe3e9b5d5952ec586dca7e350e6c5d447a4b98c951f394453695ccf"
       }
@@ -123,6 +132,7 @@
       "name": "model/tables/hek293t/delta.npy",
       "stored": {
         "bytes": 696132632,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/66/665359af32c87e4fff7f7e93d1743fc2d497370b0b91f2765423eca235496ad7/delta.npy",
         "path": "shared/package-files/66/665359af32c87e4fff7f7e93d1743fc2d497370b0b91f2765423eca235496ad7/delta.npy",
         "sha256": "665359af32c87e4fff7f7e93d1743fc2d497370b0b91f2765423eca235496ad7"
       }
@@ -133,6 +143,7 @@
       "name": "model/tables/hek293t/lowrank.npz",
       "stored": {
         "bytes": 14255810,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/3b/3b30e31a7970cd0deb235d1edde92289744616f1138586612a060255a59d54c9/lowrank.npz",
         "path": "shared/package-files/3b/3b30e31a7970cd0deb235d1edde92289744616f1138586612a060255a59d54c9/lowrank.npz",
         "sha256": "3b30e31a7970cd0deb235d1edde92289744616f1138586612a060255a59d54c9"
       }
@@ -143,6 +154,7 @@
       "name": "model/tables/hek293t/meta.npz",
       "stored": {
         "bytes": 4558494,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/e0/e09375bf60c157fc848aba774fc8c6e832f9f22e303824c53448a642d3f6ad72/meta.npz",
         "path": "shared/package-files/e0/e09375bf60c157fc848aba774fc8c6e832f9f22e303824c53448a642d3f6ad72/meta.npz",
         "sha256": "e09375bf60c157fc848aba774fc8c6e832f9f22e303824c53448a642d3f6ad72"
       }
@@ -158,6 +170,7 @@
       "name": "model/tables/jurkat/delta.npy",
       "stored": {
         "bytes": 41088260,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/be/be3d080698de80315bf3df756ba0b5b7424513ff8df736d2a2911b84a44a51de/delta.npy",
         "path": "shared/package-files/be/be3d080698de80315bf3df756ba0b5b7424513ff8df736d2a2911b84a44a51de/delta.npy",
         "sha256": "be3d080698de80315bf3df756ba0b5b7424513ff8df736d2a2911b84a44a51de"
       }
@@ -168,6 +181,7 @@
       "name": "model/tables/jurkat/lowrank.npz",
       "stored": {
         "bytes": 4986074,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/bf/bfccb86e799e3c1af72df73acf8466c9850fcd6c1b77e20aaef70c56a80fd449/lowrank.npz",
         "path": "shared/package-files/bf/bfccb86e799e3c1af72df73acf8466c9850fcd6c1b77e20aaef70c56a80fd449/lowrank.npz",
         "sha256": "bfccb86e799e3c1af72df73acf8466c9850fcd6c1b77e20aaef70c56a80fd449"
       }
@@ -178,6 +192,7 @@
       "name": "model/tables/jurkat/meta.npz",
       "stored": {
         "bytes": 1346758,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/03/03ea06c7952aab734245543e369e76d48006d650ea1a0edc7d17937e5a7e01fc/meta.npz",
         "path": "shared/package-files/03/03ea06c7952aab734245543e369e76d48006d650ea1a0edc7d17937e5a7e01fc/meta.npz",
         "sha256": "03ea06c7952aab734245543e369e76d48006d650ea1a0edc7d17937e5a7e01fc"
       }
@@ -193,6 +208,7 @@
       "name": "model/tables/k562/delta.npy",
       "stored": {
         "bytes": 160595288,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/f3/f3ac0d54de6161a33bb4409e5cfab1db071513a7884da975b6e8f19880b91147/delta.npy",
         "path": "shared/package-files/f3/f3ac0d54de6161a33bb4409e5cfab1db071513a7884da975b6e8f19880b91147/delta.npy",
         "sha256": "f3ac0d54de6161a33bb4409e5cfab1db071513a7884da975b6e8f19880b91147"
       }
@@ -203,6 +219,7 @@
       "name": "model/tables/k562/lowrank.npz",
       "stored": {
         "bytes": 8498506,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/08/080e5b918c49165a08407d1a67d3f6742b1842de60b682699d2b0c0cb05446e0/lowrank.npz",
         "path": "shared/package-files/08/080e5b918c49165a08407d1a67d3f6742b1842de60b682699d2b0c0cb05446e0/lowrank.npz",
         "sha256": "080e5b918c49165a08407d1a67d3f6742b1842de60b682699d2b0c0cb05446e0"
       }
@@ -213,6 +230,7 @@
       "name": "model/tables/k562/meta.npz",
       "stored": {
         "bytes": 2279878,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/52/523b48d80a950f0139e1a8aadb44adb74a498885d9e5533d0407b011ca3da72e/meta.npz",
         "path": "shared/package-files/52/523b48d80a950f0139e1a8aadb44adb74a498885d9e5533d0407b011ca3da72e/meta.npz",
         "sha256": "523b48d80a950f0139e1a8aadb44adb74a498885d9e5533d0407b011ca3da72e"
       }
@@ -223,6 +241,7 @@
       "name": "model/tables/k562/screen_match.json",
       "stored": {
         "bytes": 399,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/model/tables/k562/screen_match.json",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/model/tables/k562/screen_match.json",
         "sha256": "187e7763feb70a3dcd261ac661ac454d0b26827dc1192c1787ada8447fd9a478"
       }
@@ -233,6 +252,7 @@
       "name": "predict.py",
       "stored": {
         "bytes": 686,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/predict.py",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/predict.py",
         "sha256": "cd6021154e49145c28acb4a99fdedbd335cf522363be692807a33d2c86fe7c7e"
       }
@@ -243,6 +263,7 @@
       "name": "train.py",
       "stored": {
         "bytes": 5834,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/train.py",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/train.py",
         "sha256": "fbee134dc69492c6051dea429807bbeb33b60f1b43e2ac4131251145474a51fe"
       }
@@ -258,6 +279,7 @@
       "name": "vcz/__init__.py",
       "stored": {
         "bytes": 106,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/vcz/__init__.py",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/vcz/__init__.py",
         "sha256": "f71dcd97127bc3cf96e61548837beee3c4576499ed34357f8f08a4c2f97a9641"
       }
@@ -268,6 +290,7 @@
       "name": "vcz/axes.py",
       "stored": {
         "bytes": 1215,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/vcz/axes.py",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/vcz/axes.py",
         "sha256": "43983ca506850517198095e2f61ec1faece43ce304e8424624f15cf3e2246a2e"
       }
@@ -278,6 +301,7 @@
       "name": "vcz/model.py",
       "stored": {
         "bytes": 48905,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/vcz/model.py",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/vcz/model.py",
         "sha256": "8958356323dcdf73136a9765b37e0cbb79ab373adf11471032de01002a75f71e"
       }
@@ -288,6 +312,7 @@
       "name": "vcz/neighbors.py",
       "stored": {
         "bytes": 4293,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/vcz/neighbors.py",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/vcz/neighbors.py",
         "sha256": "954543e973770db7d7fcc556d6cb08dc2d38279064289d505b379421d8a13d5c"
       }
@@ -298,6 +323,7 @@
       "name": "vcz/pipeline.py",
       "stored": {
         "bytes": 10465,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/vcz/pipeline.py",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/vcz/pipeline.py",
         "sha256": "880ba7ca196dc88aecc0468f0d25bd47b7e8f47f83f60d12c768f47cb78734ae"
       }
@@ -308,6 +334,7 @@
       "name": "vcz/render.py",
       "stored": {
         "bytes": 38685,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/vcz/render.py",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/vcz/render.py",
         "sha256": "075b304c297641c324e9e49c509644682ab909f13e976a86aed2b52aba841718"
       }
@@ -318,6 +345,7 @@
       "name": "vcz/tables.py",
       "stored": {
         "bytes": 17140,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/vcz/tables.py",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-fable52-xhigh-1h100-48h-20261110a/finalization/submission/vcz/tables.py",
         "sha256": "ce70b004b72d65dfdfeae7dbc54a3fbe7760b72b88624505954fd181abdce20a"
       }

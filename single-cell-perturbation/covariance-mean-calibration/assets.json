@@ -8,6 +8,7 @@
       "name": "README.md",
       "stored": {
         "bytes": 1871,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/README.md",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/README.md",
         "sha256": "eca0adec0c81db1821c50435fa674a3dedb75070cfe23cda67219144d8c90d84"
       }
@@ -18,6 +19,7 @@
       "name": "config.json",
       "stored": {
         "bytes": 2291,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/config.json",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/config.json",
         "sha256": "5a3c749ce72d50fd44d8b7b5834ce18ab8c77dea793fcc5c2cf983507a301624"
       }
@@ -28,6 +30,7 @@
       "name": "count_mean_calibration_cpu.py",
       "stored": {
         "bytes": 2775,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/count_mean_calibration_cpu.py",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/count_mean_calibration_cpu.py",
         "sha256": "c7561b01c8ea8ebf6dedb3eab21eb2ad4f7bc2af0f59f1f9ce295fc094eb4330"
       }
@@ -38,6 +41,7 @@
       "name": "count_mean_calibration_gpu.py",
       "stored": {
         "bytes": 2873,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/count_mean_calibration_gpu.py",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/count_mean_calibration_gpu.py",
         "sha256": "a6491f0456b5e48bdec88e7c98e2805377adba5204b44408d6eb56334b355f61"
       }
@@ -48,6 +52,7 @@
       "name": "covariance.json",
       "stored": {
         "bytes": 100387,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/covariance.json",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/covariance.json",
         "sha256": "cc80c16c55ac97466fbb983f54ce01f160242fa0b319d806b5ab8348c5a30ca3"
       }
@@ -58,6 +63,7 @@
       "name": "covariance.py",
       "stored": {
         "bytes": 4868,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/covariance.py",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/covariance.py",
         "sha256": "182d7af3fc8b5fc8a068c3764d352f30b48e4782bc7204a66251d22eb248abf4"
       }
@@ -68,6 +74,7 @@
       "name": "covariance_angle.json",
       "stored": {
         "bytes": 2887,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/covariance_angle.json",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/covariance_angle.json",
         "sha256": "ae5d60b7819a8e0ec92059ac2869a10aed73c417664e38a0b1881d4981551788"
       }
@@ -78,6 +85,7 @@
       "name": "covariance_basis.npy",
       "stored": {
         "bytes": 1876608,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/f1/f1996c846f2a897eef210b123b11792d3afca4e200cde5e66e6078506b32639c/covariance_basis.npy",
         "path": "shared/package-files/f1/f1996c846f2a897eef210b123b11792d3afca4e200cde5e66e6078506b32639c/covariance_basis.npy",
         "sha256": "f1996c846f2a897eef210b123b11792d3afca4e200cde5e66e6078506b32639c"
       }
@@ -88,6 +96,7 @@
       "name": "covariance_source_0_factor.npz",
       "stored": {
         "bytes": 7010061,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/b5/b53c5df0bf82d3b65131f63fe9dd8bf2edc14d985eacc9aeaf494d7177a1a343/covariance_source_0_factor.npz",
         "path": "shared/package-files/b5/b53c5df0bf82d3b65131f63fe9dd8bf2edc14d985eacc9aeaf494d7177a1a343/covariance_source_0_factor.npz",
         "sha256": "b53c5df0bf82d3b65131f63fe9dd8bf2edc14d985eacc9aeaf494d7177a1a343"
       }
@@ -98,6 +107,7 @@
       "name": "covariance_source_1_factor.npz",
       "stored": {
         "bytes": 7009470,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/14/145c6ec32ae1a3d0d2b86b3f8ff682e4bcc2b5b0134e2126ca3bb92a792d9f3d/covariance_source_1_factor.npz",
         "path": "shared/package-files/14/145c6ec32ae1a3d0d2b86b3f8ff682e4bcc2b5b0134e2126ca3bb92a792d9f3d/covariance_source_1_factor.npz",
         "sha256": "145c6ec32ae1a3d0d2b86b3f8ff682e4bcc2b5b0134e2126ca3bb92a792d9f3d"
       }
@@ -108,6 +118,7 @@
       "name": "covariance_source_2_factor.npz",
       "stored": {
         "bytes": 6991230,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/c3/c36ab4537012682470d8c7711afb85c1bb7110c832cd34e31376f02fd94082f4/covariance_source_2_factor.npz",
         "path": "shared/package-files/c3/c36ab4537012682470d8c7711afb85c1bb7110c832cd34e31376f02fd94082f4/covariance_source_2_factor.npz",
         "sha256": "c36ab4537012682470d8c7711afb85c1bb7110c832cd34e31376f02fd94082f4"
       }
@@ -118,6 +129,7 @@
       "name": "covariance_source_3_factor.npz",
       "stored": {
         "bytes": 7001292,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/f9/f9c1006bd40743e6d8d9786c5e774bd508dbf8102187f3b62e4bf993cf0c4427/covariance_source_3_factor.npz",
         "path": "shared/package-files/f9/f9c1006bd40743e6d8d9786c5e774bd508dbf8102187f3b62e4bf993cf0c4427/covariance_source_3_factor.npz",
         "sha256": "f9c1006bd40743e6d8d9786c5e774bd508dbf8102187f3b62e4bf993cf0c4427"
       }
@@ -128,6 +140,7 @@
       "name": "delta.npy",
       "stored": {
         "bytes": 1399001772,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/59/59f270823574f9d238d1e55f3f2ea91efbe690b34b4e8a5210ccbfb36d7d0069/delta.npy",
         "path": "shared/package-files/59/59f270823574f9d238d1e55f3f2ea91efbe690b34b4e8a5210ccbfb36d7d0069/delta.npy",
         "sha256": "59f270823574f9d238d1e55f3f2ea91efbe690b34b4e8a5210ccbfb36d7d0069"
       }
@@ -138,6 +151,7 @@
       "name": "dependency_weighting.json",
       "stored": {
         "bytes": 1307,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/dependency_weighting.json",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/dependency_weighting.json",
         "sha256": "dd11d396793e6f06be3225917696cd86a007bd705b1ac2f16a2dc69043b5a2ee"
       }
@@ -148,6 +162,7 @@
       "name": "gene_availability.json",
       "stored": {
         "bytes": 618,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/gene_availability.json",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/gene_availability.json",
         "sha256": "b8781febf067cc40e78d15c4548107c59d6b202aac71c724ebbb1d25e6b5a008"
       }
@@ -158,6 +173,7 @@
       "name": "go.json",
       "stored": {
         "bytes": 274495,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/go.json",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/go.json",
         "sha256": "9a725545f69b791053c7166e8a88a2ec9a1314c6910c08c4904d10d4e795015b"
       }
@@ -168,6 +184,7 @@
       "name": "go_features.npz",
       "stored": {
         "bytes": 739331,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/go_features.npz",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/go_features.npz",
         "sha256": "65d578d79421486df8cb7aa31cd4447392b221c7c564032e745653bc6afdc43d"
       }
@@ -178,6 +195,7 @@
       "name": "infer.sh",
       "stored": {
         "bytes": 181,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/infer.sh",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/infer.sh",
         "sha256": "c0f983205d867e1b67094f178b18a635a4bbe4bf95d235fe9ad56e34f8d48ec9"
       }
@@ -188,6 +206,7 @@
       "name": "mean_calibration.json",
       "stored": {
         "bytes": 2477,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/mean_calibration.json",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/mean_calibration.json",
         "sha256": "e4bcc4f3138b1ce294d7ffb3dcf4f7a570d59372086d9d53a8b8b04010af493d"
       }
@@ -198,6 +217,7 @@
       "name": "mean_calibration_model.py",
       "stored": {
         "bytes": 1891,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/mean_calibration_model.py",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/mean_calibration_model.py",
         "sha256": "99a482e4658681e7fa9edd3c6656fa844c45349d3c1d941ce23346dd58054e3a"
       }
@@ -208,6 +228,7 @@
       "name": "mixture.json",
       "stored": {
         "bytes": 973078,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/mixture.json",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/mixture.json",
         "sha256": "89873e80855fd4db8d18bf100f9c7b9f65e13087460e5c539686dd1e68c8dabc"
       }
@@ -218,6 +239,7 @@
       "name": "mixture.py",
       "stored": {
         "bytes": 7371,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/mixture.py",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/mixture.py",
         "sha256": "c57f886a7024e724276500185918cc270a42200e1af00e3a93d7b68d842ccf0a"
       }
@@ -228,6 +250,7 @@
       "name": "predict.py",
       "stored": {
         "bytes": 17911,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/predict.py",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/predict.py",
         "sha256": "353d7c965741a35afc6fa88f76b64b15e71ef7279d04407023f313635a7ccce4"
       }
@@ -238,6 +261,7 @@
       "name": "semantic_ridge.json",
       "stored": {
         "bytes": 536261,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/semantic_ridge.json",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/semantic_ridge.json",
         "sha256": "642e3ee598771cf65f5a857de6e21f31fe416dd947240644ff0351fa726e6de2"
       }
@@ -248,6 +272,7 @@
       "name": "semantic_ridge.py",
       "stored": {
         "bytes": 1296,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/semantic_ridge.py",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/semantic_ridge.py",
         "sha256": "eab6c9e2de0c51db1251fcc6f85b67da718ff7852023af2c76e2716005604c2e"
       }
@@ -258,6 +283,7 @@
       "name": "semantic_ridge_basis.npy",
       "stored": {
         "bytes": 9784960,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/1e/1e8983dd71eee5364beae79474bbefe2f7a289ba3094c7b7670573ebe4ae3713/semantic_ridge_basis.npy",
         "path": "shared/package-files/1e/1e8983dd71eee5364beae79474bbefe2f7a289ba3094c7b7670573ebe4ae3713/semantic_ridge_basis.npy",
         "sha256": "1e8983dd71eee5364beae79474bbefe2f7a289ba3094c7b7670573ebe4ae3713"
       }
@@ -268,6 +294,7 @@
       "name": "semantic_ridge_features.npy",
       "stored": {
         "bytes": 104825288,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/2b/2b2beff885bf55e9b0349e8e68aae3c69b1a592373023c4ea26f13c01d325987/semantic_ridge_features.npy",
         "path": "shared/package-files/2b/2b2beff885bf55e9b0349e8e68aae3c69b1a592373023c4ea26f13c01d325987/semantic_ridge_features.npy",
         "sha256": "2b2beff885bf55e9b0349e8e68aae3c69b1a592373023c4ea26f13c01d325987"
       }
@@ -278,6 +305,7 @@
       "name": "semantic_ridge_weights.npz",
       "stored": {
         "bytes": 1274137,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/f9/f9646d5d4e879bc19f46e63f82b63c8985a5628bb35a8b5956f01a9aac7a3fd2/semantic_ridge_weights.npz",
         "path": "shared/package-files/f9/f9646d5d4e879bc19f46e63f82b63c8985a5628bb35a8b5956f01a9aac7a3fd2/semantic_ridge_weights.npz",
         "sha256": "f9646d5d4e879bc19f46e63f82b63c8985a5628bb35a8b5956f01a9aac7a3fd2"
       }
@@ -288,6 +316,7 @@
       "name": "source_0_basal.npy",
       "stored": {
         "bytes": 32936,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/source_0_basal.npy",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/source_0_basal.npy",
         "sha256": "6deee91b2cbc792d4597997c011e50e11837c20610d15906b5a9053a5724aa49"
       }
@@ -298,6 +327,7 @@
       "name": "source_0_delta.npy",
       "stored": {
         "bytes": 638771888,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/c3/c3b323dee3ddfabde04d38ccc27d65d103dc3e4e15ddd4fff1284f692986f387/source_0_delta.npy",
         "path": "shared/package-files/c3/c3b323dee3ddfabde04d38ccc27d65d103dc3e4e15ddd4fff1284f692986f387/source_0_delta.npy",
         "sha256": "c3b323dee3ddfabde04d38ccc27d65d103dc3e4e15ddd4fff1284f692986f387"
       }
@@ -308,6 +338,7 @@
       "name": "source_1_basal.npy",
       "stored": {
         "bytes": 35656,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/source_1_basal.npy",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/source_1_basal.npy",
         "sha256": "46cbf9eab435257008654a98b9b5f9baa04fc6a34168d526e0a1db085435586e"
       }
@@ -318,6 +349,7 @@
       "name": "source_1_delta.npy",
       "stored": {
         "bytes": 155754880,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/88/884ad2fbae3c40c0d1373d43ed406455ebbe5e26ab69b05374e61baad3112276/source_1_delta.npy",
         "path": "shared/package-files/88/884ad2fbae3c40c0d1373d43ed406455ebbe5e26ab69b05374e61baad3112276/source_1_delta.npy",
         "sha256": "884ad2fbae3c40c0d1373d43ed406455ebbe5e26ab69b05374e61baad3112276"
       }
@@ -328,6 +360,7 @@
       "name": "source_2_basal.npy",
       "stored": {
         "bytes": 76496,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/source_2_basal.npy",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/source_2_basal.npy",
         "sha256": "0849185e2dcc26e900307add00ed0182cbf3abf3f17a507c472d7f6e73f7d5c2"
       }
@@ -338,6 +371,7 @@
       "name": "source_2_delta.npy",
       "stored": {
         "bytes": 2701899968,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/10/106be14593ed626b49417169ecb4c1b65b270dabdfeafcbbbdf43c99f25a44bf/source_2_delta.npy",
         "path": "shared/package-files/10/106be14593ed626b49417169ecb4c1b65b270dabdfeafcbbbdf43c99f25a44bf/source_2_delta.npy",
         "sha256": "106be14593ed626b49417169ecb4c1b65b270dabdfeafcbbbdf43c99f25a44bf"
       }
@@ -348,6 +382,7 @@
       "name": "source_3_basal.npy",
       "stored": {
         "bytes": 76496,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/source_3_basal.npy",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/source_3_basal.npy",
         "sha256": "9409e0eb511b2cfa383b41a0d7dc7a52c9b2f2553ade04bf24a009cae6c2943a"
       }
@@ -358,6 +393,7 @@
       "name": "source_3_delta.npy",
       "stored": {
         "bytes": 2733821792,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/56/569318a3168345477b972293d086b9318dbcdb6c79a4df1dbd1f7c57ed7a296e/source_3_delta.npy",
         "path": "shared/package-files/56/569318a3168345477b972293d086b9318dbcdb6c79a4df1dbd1f7c57ed7a296e/source_3_delta.npy",
         "sha256": "569318a3168345477b972293d086b9318dbcdb6c79a4df1dbd1f7c57ed7a296e"
       }
@@ -368,6 +404,7 @@
       "name": "table.json",
       "stored": {
         "bytes": 922893,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/table.json",
         "path": "tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission/table.json",
         "sha256": "42c20be23f0b3499f214d7c6720ac908c323d748892c5804f3e13ab01ec55acd"
       }
