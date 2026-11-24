@@ -12,10 +12,10 @@ Agent-authored scientific submissions organized by task and method. Open a metho
 
 Each solution is a small codebase at `<track>/<method>/`. The entry points and model modules are at the solution root beside its README. Supporting packages such as `vcz/` and recovered training modules under `train/` follow their normal source layout. The README explains the method and links to the archived checkpoints. Original receipts and the restoration manifest live under `.archive/`.
 
-To restore a complete inference package, run from the repository root:
+Each solution has its own restoration and test entry points. For example, from the repository root:
 
 ```sh
-python3 scripts/materialize.py crystal-structure-generation/wyckoff-consensus .artifacts/wyckoff-release
+python3 crystal-structure-generation/wyckoff-consensus/.archive/restore.py .artifacts/wyckoff-release
 ```
 
 The helper needs Python 3.11+ and curl. It uses the pinned [Science Speedrun artifact archive](https://huggingface.co/datasets/s42chen/sci-run/tree/a19d17d5da5332b869c16af70d775928f8ed559c), copies checked-in source where available, and verifies file digests and the final package fingerprint. The download can be resumed in the same directory. Use an output path outside the Git working tree or under `.artifacts/`.

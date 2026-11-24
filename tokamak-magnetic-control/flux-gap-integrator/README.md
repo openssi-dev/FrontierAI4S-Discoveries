@@ -8,8 +8,8 @@ From the repository root restore the exact controller archive. The bundled C lib
 
 ```sh
 METHOD=tokamak-magnetic-control/flux-gap-integrator
-python3 scripts/materialize.py "$METHOD" .artifacts/gap-release
-python3 scripts/smoke_tokamak.py .artifacts/gap-release
+python3 "$METHOD/.archive/restore.py" .artifacts/gap-release
+python3 "$METHOD/smoke.py" .artifacts/gap-release
 bash "$METHOD/test.sh" .artifacts/gap-release .artifacts/gap-replay \
   --cases mastu_diverted_hold --seeds 0 --workers 1
 ```

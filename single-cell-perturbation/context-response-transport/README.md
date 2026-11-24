@@ -8,7 +8,7 @@ Run from the repository root with Python 3.11+ plus PyTorch, NumPy, SciPy, panda
 
 ```sh
 METHOD=single-cell-perturbation/context-response-transport
-python3 scripts/materialize.py "$METHOD" .artifacts/context-release
+python3 "$METHOD/.archive/restore.py" .artifacts/context-release
 bash .artifacts/context-release/infer.sh "$INPUT" .artifacts/context-predictions
 ```
 

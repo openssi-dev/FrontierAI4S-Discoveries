@@ -8,7 +8,7 @@ Run from the repository root. Set `INPUT` to a request directory with `requests.
 
 ```sh
 METHOD=crystal-structure-generation/wyckoff-consensus
-python3 scripts/materialize.py "$METHOD" .artifacts/wyckoff-release
+python3 "$METHOD/.archive/restore.py" .artifacts/wyckoff-release
 bash .artifacts/wyckoff-release/generate.sh "$INPUT" .artifacts/wyckoff-output
 ```
 

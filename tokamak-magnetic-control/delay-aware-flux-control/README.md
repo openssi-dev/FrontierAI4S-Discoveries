@@ -8,8 +8,8 @@ From the repository root, use Python 3.12 with NumPy. The closed-loop test addit
 
 ```sh
 METHOD=tokamak-magnetic-control/delay-aware-flux-control
-python3 scripts/materialize.py "$METHOD" .artifacts/delay-release
-python3 scripts/smoke_tokamak.py .artifacts/delay-release
+python3 "$METHOD/.archive/restore.py" .artifacts/delay-release
+python3 "$METHOD/smoke.py" .artifacts/delay-release
 bash "$METHOD/test.sh" .artifacts/delay-release .artifacts/delay-replay \
   --cases mastu_diverted_hold --seeds 0 --workers 1
 ```

@@ -93,10 +93,9 @@ def restore(method, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('method', type=Path, help='Solution directory containing .archive/assets.json')
     parser.add_argument('output', type=Path, help='Dedicated folder for the restored package')
     args = parser.parse_args()
-    restore(args.method.resolve(), args.output.resolve())
+    restore(Path(__file__).resolve().parents[1], args.output.resolve())
 
 
 if __name__ == '__main__':

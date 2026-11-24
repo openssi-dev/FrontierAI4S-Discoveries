@@ -8,7 +8,7 @@ From the repository root, set `INPUT` to a benchmark single-cell request directo
 
 ```sh
 METHOD=single-cell-perturbation/covariance-mean-calibration
-python3 scripts/materialize.py "$METHOD" .artifacts/covariance-release
+python3 "$METHOD/.archive/restore.py" .artifacts/covariance-release
 bash .artifacts/covariance-release/infer.sh "$INPUT" .artifacts/covariance-predictions
 bash "$METHOD/test.sh" .artifacts/covariance-release "$INPUT"
 ```
