@@ -1,0 +1,7 @@
+# Transporting perturbation responses between cell contexts
+
+Fable built a model around pseudobulk perturbation response tables. When a training cell line includes several source screens, the fit estimates how much of the apparent response comes from differences between each screen's controls. It subtracts that contribution before building a low-rank basis of shared gene programs. [Training entry](submission/train.py) · [Table construction](submission/vcz/tables.py)
+
+For a known perturbation, the predictor combines context-specific fold changes using source similarity and response uncertainty. It maps the change back to the target context's basal expression. Low-rank components can retain coordinated weak moves that would be lost by thresholding each gene alone. For an unseen perturbation, functional annotations and co-regulation identify donor perturbations. A source-only dependency feature helps set the scale of the borrowed response. [Response model](submission/vcz/model.py) · [Donor selection](submission/vcz/neighbors.py)
+
+The renderer samples real basal cells and changes their expression to realize the predicted shift in a sparse, count-scale output. It treats zeros and changes in within-cell normalization explicitly. That makes the renderer part of the method, alongside the pooled response estimate. [Renderer](submission/vcz/render.py) · [Pipeline](submission/vcz/pipeline.py) · [Agent notes](submission/README.md)

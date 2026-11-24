@@ -1,0 +1,7 @@
+# Recoloring responses and calibrating count means
+
+Astra fits source-context response banks and uses basal expression similarity to select their mixture. It rescales downstream changes using basal gene availability. In a rank-64 response space it then whitens source responses and recolors them with the query's baseline covariance. This changes the direction of selected coordinated responses while preserving the direct target component. [Source mixture](submission/mixture.py) · [Covariance transport](submission/covariance.py)
+
+For unseen targets, the model averages response vectors from Gene Ontology neighbors and adds a rank-128 ridge residual over protein, ontology, and dependency features. The generator shifts sampled basal cells in log-normalized space with a mixture of additive and multiplicative changes. [Semantic residual](submission/semantic_ridge.py) · [Inference path](submission/predict.py)
+
+The final C72 iteration extends bounded count calibration from known targets to unseen targets that have a transferable response. It jointly adjusts per-gene count multipliers so the normalized population mean moves towards the predicted response. Multipliers preserve zero entries and the direct target's count. The underlying response arrays carried over from the earlier calibration package. [Calibration](submission/count_mean_calibration_gpu.py) · [Agent notes](submission/README.md)

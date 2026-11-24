@@ -1,0 +1,1 @@
+{"margin_sol": 0.012, "ff_fix": 1, "w_dl": 32, "kz_p": 0.002, "kz_d": -5.5e-06, "k_zt": 40, "kz_p_p4": 0.003, "kz_i": 0.02, "ip_ff2": -0.045, "ip_rate2": 2500000.0, "gg_g0": 0.035, "dmax_s": 100, "dmax_n": 60, "model": "model.npz", "lq": "lq.npz", "osc": 1, "wide": 0.004, "wide_sw": 1, "wide_in": 0.004}
