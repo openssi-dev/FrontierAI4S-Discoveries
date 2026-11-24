@@ -1,0 +1,5 @@
+# Switching the vertical controller when delay explains the oscillation
+
+Fable fits a rank-64 Wiener map from magnetic diagnostics to the flux field. It uses the first observation in the episode to cancel persistent sensor offsets in the difference channels. A geometry stage turns the reconstructed field into the errors used by a virtual-circuit shape loop. Separate loops stabilize the vertical position and track the requested plasma current. [Controller](submission/ctl.py) · [Wiener fit](train/fluxmap2.py)
+
+The final controller runs three fixed observers for zero-, one-, and two-step actuator delay. They predict the response to the issued voltage. If the vertical oscillation persists and the two-step observer has a substantially lower prediction error, the code switches once to its LQG policy. It also moves the tracked boundary slightly outward on both sides to reduce the simulated vertical instability. The detector and fallback are explicit code and use one set of parameters for all scenarios. [Observer design](train/lqd.py) · [Configuration](submission/candidate.json) · [Agent notes](submission/README.md)
