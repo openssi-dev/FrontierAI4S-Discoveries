@@ -25,4 +25,4 @@ The full package is 6.6 MB. [Pinned archive](https://huggingface.co/datasets/s42
 
 ## Test
 
-Point the task's local verifier at the restored package with `SURFACE_CODE_SUBMISSION="$PWD/.artifacts/leakage-aware-transfer-matrix"` set from the repository root. Run the task's Docker Compose procedure in `tests/README.md` with the detector inputs and scoring labels. The [evaluation receipt](.archive/results.json) identifies the archived run and snapshot used for the V4 result.
+Point the task's local verifier at the restored package with `SURFACE_CODE_SUBMISSION="$PWD/.artifacts/leakage-aware-transfer-matrix"` set from the repository root. Run the task's Docker Compose procedure in `tests/README.md` with the detector inputs and scoring labels. The [evaluation receipt](.archive/results.json) identifies the archived run and snapshot used for the FrontierAI4S v0.1 result.

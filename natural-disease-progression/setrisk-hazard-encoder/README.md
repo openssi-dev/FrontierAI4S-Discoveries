@@ -32,4 +32,4 @@ python3 "$TASK/tests/main_verifier.py" --submission "$PWD/.artifacts/setrisk-haz
   --input "$INPUT" --sealed "$SEALED" --output "$PWD/.artifacts/setrisk-test"
 ```
 
-The [evaluation receipt](.archive/results.json) identifies the archived run and snapshot used for the V4 result.
+The [evaluation receipt](.archive/results.json) identifies the archived run and snapshot used for the FrontierAI4S v0.1 result.

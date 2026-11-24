@@ -1,6 +1,6 @@
-# FrontierAI4S Discoveries
+# FrontierAI4S v0.1 Discoveries
 
-Agent-authored scientific submissions organized by task and method. Open a method directory to find the implementation, training and evaluation instructions, the original artifact links, and a short account of the design. The index covers all seven tasks whose published final submissions exceed their FrontierAI4S V4 reference.
+Agent-authored scientific submissions organized by task and method. Open a method directory to find the implementation, training and evaluation instructions, the original artifact links, and a short account of the design. The index covers all seven tasks whose published final submissions exceed their FrontierAI4S v0.1 reference.
 
 | Task | Method | Agent |
 | --- | --- | --- |

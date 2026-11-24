@@ -25,4 +25,4 @@ The forward preparation and trainer are in [training/prepare_all.py](training/pr
 
 ## Test
 
-For a public replay, use the task's `tests/replay_local.py` with `--submission` pointing to the restored package and `--input` pointing to the public requests. The V4 verifier scores 373 isolated batches with at most one query per exact candidate pool in each invocation. The original archive reward and the V4 replay score are both recorded in the [evaluation receipt](.archive/results.json).
+For a public replay, use the task's `tests/replay_local.py` with `--submission` pointing to the restored package and `--input` pointing to the public requests. The FrontierAI4S v0.1 verifier scores 373 isolated batches with at most one query per exact candidate pool in each invocation. The original archive reward and the FrontierAI4S v0.1 replay score are both recorded in the [evaluation receipt](.archive/results.json).
