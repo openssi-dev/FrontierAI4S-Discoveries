@@ -9,7 +9,7 @@ data=$1
 run=$2
 shift 2
 mkdir -p "$run"
-export PYTHONPATH="$method/submission${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$method${PYTHONPATH:+:$PYTHONPATH}"
 python3 "$method/train/prep.py" --csv "$data/train.csv" --out "$run/train.pkl" --jobs "${PREP_JOBS:-8}"
 python3 "$method/train/prep.py" --csv "$data/val.csv" --out "$run/val.pkl" --jobs "${PREP_JOBS:-8}"
 exec python3 "$method/train/train.py" --train "$run/train.pkl" --val "$run/val.pkl" \

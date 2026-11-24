@@ -11,7 +11,7 @@ output=$2
 mkdir "$output"
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
-cp "$method"/submission/{*.py,infer.sh,candidate.json} "$output/"
+cp "$method"/{*.py,infer.sh,candidate.json} "$output/"
 python3 "$train/fluxmap2.py" fit --data "$data" --seeds 9101-9160 --out "$work/moments.npz"
 python3 "$train/jac.py" --data "$data" --out "$work/jacobians.npz" --workers "${FIT_WORKERS:-8}"
 python3 "$train/fit_target_map.py" "$data" "$work/targets.npz"

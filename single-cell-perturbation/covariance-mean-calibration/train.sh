@@ -10,7 +10,7 @@ batch="$1"
 features="$2"
 package="$3"
 mkdir "$package"
-cp "$method"/submission/{*.py,infer.sh,config.json,mean_calibration.json} "$package/"
+cp "$method"/{*.py,infer.sh,config.json,mean_calibration.json} "$package/"
 export PYTHONPATH="$train${PYTHONPATH:+:$PYTHONPATH}"
 python3 "$train/build_model.py" --data /workspace/data --contexts k562 jurkat hct116 hek293t \
     --output "$package" --batch-profiles "$batch"

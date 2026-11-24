@@ -47,12 +47,15 @@ def fixture(root):
 
 
 def main():
-    source = Path(__file__).resolve().parent / 'submission'
+    source = Path(__file__).resolve().parent
     with tempfile.TemporaryDirectory(prefix='context-transport-smoke-') as directory:
         root = Path(directory)
         fixture(root)
         package = root / 'package'
-        shutil.copytree(source, package)
+        package.mkdir()
+        for name in ('train.py', 'predict.py', 'config.json'):
+            shutil.copy2(source / name, package / name)
+        shutil.copytree(source / 'vcz', package / 'vcz')
         subprocess.run([sys.executable, str(package / 'train.py'), '--data', str(root / 'data'),
                         '--contexts', 'synthetic', '--out', str(package / 'model')], check=True)
         subprocess.run([sys.executable, str(package / 'predict.py'), str(root / 'input'),

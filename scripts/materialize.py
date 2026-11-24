@@ -37,7 +37,7 @@ def fetch(url, target):
 
 
 def restore(method, output):
-    manifest = json.loads((method / 'assets.json').read_text())
+    manifest = json.loads((method / '.archive' / 'assets.json').read_text())
     archive = quote(manifest['archive'], safe='/')
     revision = quote(manifest['revision'], safe='')
     base = f'https://huggingface.co/datasets/{archive}/resolve/{revision}/'
@@ -56,7 +56,8 @@ def restore(method, output):
         if target.is_file():
             candidate = target
         else:
-            local = contained(method / 'submission', entry['name'])
+            local_name = '.archive/agent-readme.md' if entry['name'] == 'README.md' else entry['name']
+            local = contained(method, local_name)
             if local.is_file():
                 candidate = target.with_name(target.name + '.partial')
                 if candidate.exists():
@@ -92,7 +93,7 @@ def restore(method, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('method', type=Path, help='Repository directory containing assets.json')
+    parser.add_argument('method', type=Path, help='Solution directory containing .archive/assets.json')
     parser.add_argument('output', type=Path, help='Dedicated folder for the restored package')
     args = parser.parse_args()
     restore(args.method.resolve(), args.output.resolve())

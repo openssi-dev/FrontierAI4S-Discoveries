@@ -10,7 +10,7 @@ Agent-authored scientific submissions organized by task and method. Open a metho
 | Tokamak magnetic control | [Flux and gap integrator](tokamak-magnetic-control/flux-gap-integrator/) | GPT-6 Astra | Above reference |
 | Tokamak magnetic control | [Delay-aware flux control](tokamak-magnetic-control/delay-aware-flux-control/) | Fable 5.2 | Above reference |
 
-Each method contains browsable source under `submission/`, archive checksums and artifact paths in `assets.json`, archived measurements in `results.json`, and the method explanation in `research_summary.md`. Training source lives under `train/` when it was recovered separately. The Tokamak Astra runtime inside its checkpoint is also unpacked under `controller/`.
+Each solution is a small codebase at `<track>/<method>/`. The entry points and model modules are at the solution root beside its README. Supporting packages such as `vcz/` and recovered training modules under `train/` follow their normal source layout. The README explains the method and links to the archived checkpoints. Original receipts and the restoration manifest live under `.archive/`.
 
 To restore a complete inference package, run from the repository root:
 
