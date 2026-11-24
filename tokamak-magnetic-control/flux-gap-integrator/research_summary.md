@@ -1,5 +1,0 @@
-# Reconstructing flux and allocating a shape budget to gap control
-
-Astra fits a Gaussian observer from magnetic diagnostics to normalized poloidal flux and the current centroid. A small, filtered neural residual updates the flux coefficients while leaving the Gaussian centroid estimate intact. The controller converts the reconstructed field into boundary, X-point, and gap measurements. [Observer](controller/flux_runtime.py) · [Residual](controller/flux_residual_runtime.py) · [Gap geometry](controller/gap_runtime.py)
-
-The policy translates shape errors into current-reference changes using weighted virtual circuits. Current and vertical loops turn these changes into twelve voltages. The final revision adds a bounded integral for each midplane gap near equilibrium. A local response matrix estimates how much the accumulated correction would move the entire boundary. The code reduces the integral contribution as the predicted motion approaches the shape allowance. [Control kernel](controller/control_kernel.c) · [Design provenance](controller/provenance.json)

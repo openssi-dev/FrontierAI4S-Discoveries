@@ -1,1 +1,0 @@
-The trainer was printed in the Fable research trajectory at line 8854 and inherited by the v4a run at line 8868. The data loader incorporates the recorded training edits at lines 1309 and 1971. The final token layout, symmetry code and model are imported from the submission. The shell driver and export script in the parent directory are packaging additions.

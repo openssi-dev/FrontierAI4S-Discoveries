@@ -1,1 +1,0 @@
-Training scripts recovered from Codex research tool inputs. The covariance and joint context fit modules also appear in trajectory readbacks at lines 1729 and 3531. The final package provides the runtime code and the trained states. Several training stages refer to the original mounted paths and development folds.

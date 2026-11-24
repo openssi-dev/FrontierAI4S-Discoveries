@@ -1,1 +1,0 @@
-Research-side fit code from Fable tool inputs. The assembly step includes the recorded stacked-estimator patch in trajectory line 6443. The final revision uses the fitted rank-64 map, grouped shape Jacobians and the three fitted observer designs.

@@ -1,1 +1,0 @@
-Training and design scripts recovered from Codex research tool inputs. The deployment refit stages and their data dependencies are identified in the archived controller provenance. Script paths refer to the original benchmark workspace.

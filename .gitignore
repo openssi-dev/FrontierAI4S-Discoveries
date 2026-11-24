@@ -221,6 +221,3 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-
-# Locally hydrated agent submissions and generated outputs
-.artifacts/
