@@ -1,0 +1,394 @@
+{
+  "method": "native-glacier-entropy-plus-inverse-cosine",
+  "inverse_score_weight": 1.0,
+  "fusion_rule": "Native entropy at fixed strength 1 for released conditions or 0.5 otherwise, plus inverse fingerprint evidence. Unsupported native candidates contribute zero native evidence.",
+  "domain": "all",
+  "batch_size": 128,
+  "workers": 4,
+  "feature_cache_per_worker": 128,
+  "sparse_k": 100,
+  "matmul_precision": "high",
+  "simulation_deadline_seconds": 16000,
+  "deadline_policy": "Incomplete candidate pools use the fixed inverse model; no partial simulation rankings",
+  "deduplication": "identical pool/adduct/instrument/energy simulation reused; spectra scored independently",
+  "fallback_checkpoint_sha256": "cbbc283ca804879dbf2a2986e221d5fcb2ebfb14a4ca61dd0b877c020ce3175e",
+  "training": {
+    "experiment": "native-contrast-v1",
+    "hypothesis": "Ranking against experimental training structure decoys may improve native candidate discrimination beyond positive-only spectral fitting.",
+    "changed_factor": "Matched pair changes only native contr_weight0\u21920.2. Both use one train-only exact-formula preferred decoy per positive, native Sinkhorn ranking loss, target spectral entropy and fixed0.01 fragment regularization; initialize frozen own all-condition6000, new optimizer, lr5e-5, warmup100, seed1, batch8/accumulate2,1000steps,900sec cap,512 validation-loss queries. No validation/test negatives or pools are used.",
+    "seed": 1,
+    "initial_checkpoint_sha256": "371296612be1ef216eb99d0568ab2ec0fc15bff2b084f83eb5cd531947ab66eb",
+    "negative_pool_sha256": "2665814fb6f63bd7609e69de1e9f4539ae32acf342f52cdfbb329d034026cb62",
+    "validation_query_sha256": "7e6f5034f6196d3f18afe31ec8cfc24305b12d09b6cd04293da061cd3f7746e6",
+    "status": "Training complete; portable retrieval comparison required.",
+    "matched_control": "native-contrast-control-v1",
+    "pretrained_assets": [],
+    "preflight": {
+      "training_examples": 2,
+      "decoys_per_example": 1,
+      "condition_alignment": true,
+      "strict_checkpoint_load": true,
+      "loss_weight_identity_passed": true,
+      "control_loss": 0.32466134428977966,
+      "weighted_loss": 0.32466134428977966,
+      "contrastive_loss": 0.0,
+      "finite_gradients": true,
+      "device": "CPU",
+      "elapsed_seconds": 17.484049640013836,
+      "negative_pool_sha256": "2665814fb6f63bd7609e69de1e9f4539ae32acf342f52cdfbb329d034026cb62",
+      "nonzero_contrastive_gradient_check": {
+        "positive_loss": 0.7,
+        "negative_loss": 0.6,
+        "ranking_loss": 0.4793221652507782,
+        "gradient": [
+          [
+            1.8417903184890747,
+            -1.5494613647460938
+          ]
+        ],
+        "interpretation": "Synthetic loss pair exercises nonzero ranking-gradient signs; two real training examples had zero contrastive loss. No optimizer step or checkpoint was produced."
+      }
+    },
+    "publication_preflight": {
+      "command": [
+        "/opt/glacier/bin/python",
+        "/workspace/research/native-contrast-training/publish.py",
+        "--checkpoint",
+        "/workspace/research/glacier-all-v1/frozen-phase1/selected.ckpt",
+        "--fallback",
+        "/workspace/research/known-long-hybrid-v1/inverse-package",
+        "--source-root",
+        "/workspace/research/ms-pred",
+        "--output-dir",
+        "/workspace/research/native-contrast-data-v1/publication-smoke-package"
+      ],
+      "started_utc": "2026-10-31T11:43:24.138362+00:00",
+      "finished_utc": "2026-10-31T11:43:28.866993+00:00",
+      "elapsed_seconds": 4.728661336004734,
+      "user_cpu_seconds": 2.5988949999999997,
+      "system_cpu_seconds": 0.585553,
+      "peak_child_rss_kib": 578708,
+      "exit_code": 0
+    },
+    "compute": {
+      "command": [
+        "/opt/glacier/bin/python",
+        "/workspace/research/native-contrast-training/train.py",
+        "--data-root",
+        "/workspace/research/allconditions/data",
+        "--source-root",
+        "/workspace/research/ms-pred",
+        "--config",
+        "/workspace/research/native-contrast-v1/config.json",
+        "--work-dir",
+        "/workspace/research/native-contrast-v1",
+        "--fallback",
+        "/workspace/research/known-long-hybrid-v1/inverse-package",
+        "--submission-dir",
+        "/workspace/research/native-contrast-v1/package",
+        "--max-steps",
+        "1000",
+        "--max-seconds",
+        "900",
+        "--batch-size",
+        "8",
+        "--workers",
+        "4",
+        "--accumulate-grad-batches",
+        "2",
+        "--validate-every",
+        "1000",
+        "--checkpoint-every",
+        "250",
+        "--seed",
+        "1",
+        "--initialize-from",
+        "/workspace/research/glacier-all-v1/frozen-phase1/selected.ckpt",
+        "--validation-limit",
+        "512",
+        "--negative-pool",
+        "/workspace/research/native-contrast-data-v1/negative-pool.json"
+      ],
+      "started_utc": "2026-10-31T11:58:19.280365+00:00",
+      "finished_utc": "2026-10-31T12:08:17.816182+00:00",
+      "elapsed_seconds": 598.5358515259868,
+      "user_cpu_seconds": 1182.827914,
+      "system_cpu_seconds": 100.445548,
+      "peak_child_rss_kib": 3668992,
+      "exit_code": 0
+    },
+    "result": {
+      "global_step": 1000,
+      "elapsed_seconds": 583.4989081730018,
+      "selected_checkpoint": "/run-state/workspace/research/native-contrast-v1/validated-final.ckpt",
+      "validation_loss": 0.6348612308502197,
+      "last_validation_loss": 0.6348612308502197,
+      "source_sha256": "5cc5255f6671ddba726b5d29553967093a187bfa4290fa80d9d81fb573fe0fe6",
+      "data_manifest_sha256": "7be9576f9bc738df28bcc647b851b40f0f38be56198d71cda5f53bd3e94cfa46",
+      "hardware": "NVIDIA H100 80GB HBM3",
+      "peak_cuda_allocated_bytes": 2316938752,
+      "selected_on": "validation spectrum loss; retrieval must be measured separately"
+    },
+    "checkpoint_sha256": "6dbf912b28da6c7b5d25983b8e255bc673a50455961d6445667668a5f1002799",
+    "raw_checkpoint_sha256": "6dbf912b28da6c7b5d25983b8e255bc673a50455961d6445667668a5f1002799",
+    "export_checkpoint_sha256": "f306da9887cd7f30b348735251a18302c22a53c44aeb0fc2715601e3d7ac2c62"
+  },
+  "runtime": "/opt/glacier/bin/python",
+  "native_similarity": "moderate",
+  "similarity_tolerances": {
+    "tight": [
+      0.002,
+      5.0
+    ],
+    "moderate": [
+      0.005,
+      10.0
+    ],
+    "broad": [
+      0.01,
+      20.0
+    ]
+  },
+  "similarity_rule": "Grid entropy, or nearest-observation entropy with max(absolute daltons, ppm) tolerance. Each predicted peak matches at most one observation.",
+  "outside_native_weight": 0.5,
+  "released_domain_asset": {
+    "path": "released-glacier.ckpt",
+    "sha256": "114931ad091fc0a1b7c620413ed3258062a5a427e11577bba2b02e8fcff90bf0"
+  },
+  "expert_routing": "Original known-condition native expert; train-decoy contrastive1000 outside expert. Fixed condition routing for every query.",
+  "missing_energy_grid": [
+    20.0,
+    40.0,
+    60.0
+  ],
+  "missing_energy_original_weight": 0.5,
+  "missing_energy_adducts": [
+    "[M+H]+"
+  ],
+  "fusion_gate_asset": {
+    "path": "fusion-gate.pt",
+    "sha256": "488fbe5ae200957c6a471d88fa6ae5eb108024a5d2bf453dd491c1c05c507002"
+  },
+  "graph_reranker": {
+    "asset": {
+      "path": "graph-fragment.pt",
+      "sha256": "b45240216cb2ff79390253ccc63f71bfd290e66b405a8413c0f8ed13b1fbb1d6"
+    },
+    "k": 8,
+    "coefficient": 0.01,
+    "domain": "all",
+    "workers": 8,
+    "max_heavy_atoms": 90,
+    "large_threshold": 50,
+    "large_mode": "specialist",
+    "large_asset": {
+      "path": "graph-large.pt",
+      "sha256": "fc7161d65ff9606c88c294fa12aa617a855de2fd25add669522d30be45205dcc"
+    },
+    "small_features": 98,
+    "structure_context_asset": {
+      "path": "structure_context_features.py",
+      "sha256": "9dba7d3c1865b1b43ac7a7bbf84cb1d68636cc0a671a1e4ef0ce2fc06ba6c8f9"
+    },
+    "sodium_specialist": {
+      "small_asset": {
+        "path": "sodium-small-graph.pt",
+        "sha256": "166be11d0a16c03348da7f87ba85e22615615fd7d4573f136d9a8142b8620422"
+      },
+      "large_asset": {
+        "path": "sodium-large-graph.pt",
+        "sha256": "387feeb91016d128970cc1ea200251ec833e460a4fc1e090e6e0efe5accf114e"
+      },
+      "extra_features": 63,
+      "extra_feature_mode": "train_mean"
+    },
+    "direct_forward": {
+      "asset": {
+        "path": "direct-forward.pt",
+        "sha256": "5c7301efee51b73c6a65f14b02bfc9e54e3e382ec2a737b408f90be1580bf751"
+      },
+      "idf_asset": {
+        "path": "direct-forward-idf.npy",
+        "sha256": "825ffc15a0f640e1d67f647cb0ec2d87e307e58384281df15484f82203d9d6c7"
+      },
+      "coefficient": 0.03125,
+      "domain": "outside",
+      "k": 8,
+      "batch_size": 256,
+      "model_source": {
+        "path": "direct_forward_model.py",
+        "sha256": "a6579cf8070056163a54539746e5ac7f792aa52893ab20da25743bd1048c26cc"
+      },
+      "feature_source": {
+        "path": "direct_forward_features.py",
+        "sha256": "66519e1c0f5313cd9e7af9e8c9e3ca4548a9c9e6dbdf21b104ba5ff95a3c8369"
+      },
+      "runtime_source": {
+        "path": "direct_forward_runtime.py",
+        "sha256": "41ae8da4b43a996c61d439a7cc34629031489fd85dfa46bff2dee57c1fe95777"
+      }
+    },
+    "binned_inverse": {
+      "asset": {
+        "path": "binned-inverse.pt",
+        "sha256": "3254be6a6e896041f14ddc7b4fa6504c3d59632c808e834e4512beab960b1b42"
+      },
+      "idf_asset": {
+        "path": "binned-inverse-idf.npy",
+        "sha256": "825ffc15a0f640e1d67f647cb0ec2d87e307e58384281df15484f82203d9d6c7"
+      },
+      "coefficient": 0.03125,
+      "domain": "outside",
+      "k": 8,
+      "batch_size": 256,
+      "model_source": {
+        "path": "binned_inverse_model.py",
+        "sha256": "b34619b46be5ef0fa57a1d531f6703a08dc425c8e49ca707b73f7995b8b70ecf"
+      },
+      "feature_source": {
+        "path": "binned_inverse_features.py",
+        "sha256": "66519e1c0f5313cd9e7af9e8c9e3ca4548a9c9e6dbdf21b104ba5ff95a3c8369"
+      },
+      "runtime_source": {
+        "path": "binned_inverse_runtime.py",
+        "sha256": "05e652848da3dcb71e3b765220144648c29dd28cd5d65da75497439321d57151"
+      }
+    },
+    "cross_attention": {
+      "architecture": "graph_peak_cross/v1",
+      "asset": {
+        "path": "graph-peak-cross.pt",
+        "sha256": "6829aab0fd13ccf9b6488be6443870ec123ac8d4de0610443e24448c7c715ba1"
+      },
+      "coefficient": 0.03125,
+      "domain": "outside",
+      "k": 8,
+      "query_batch_size": 256,
+      "pair_batch_size": 128,
+      "encoder_max_graphs": 128,
+      "encoder_max_padded_nodes": 8192,
+      "model_source": {
+        "path": "graph_peak_cross_model.py",
+        "sha256": "ceb1368c5210eb926c23e65689bed4c886d6730b655b19e32ce5ea07c8c93578"
+      },
+      "runtime_source": {
+        "path": "graph_peak_cross_runtime.py",
+        "sha256": "1c69bce28cee92245db394d54f0e53026d1c8126f7743ba30575f711d47b2be0"
+      },
+      "graph_model_source": {
+        "path": "molecular_graph_forward_model.py",
+        "sha256": "8e845e8d4399b7b4cbb0e71f305ea218843b2f80be7768e10f2ff14b14b9131e"
+      },
+      "graph_feature_source": {
+        "path": "molecular_graph_features.py",
+        "sha256": "982f281d6b55eda913016c5d294f1a23e4378dcfcb043687d9b8b2353bc70e6d"
+      },
+      "parent_model_source": {
+        "path": "direct_forward_model.py",
+        "sha256": "a6579cf8070056163a54539746e5ac7f792aa52893ab20da25743bd1048c26cc"
+      },
+      "spectrum_feature_source": {
+        "path": "direct_forward_features.py",
+        "sha256": "66519e1c0f5313cd9e7af9e8c9e3ca4548a9c9e6dbdf21b104ba5ff95a3c8369"
+      }
+    },
+    "global_dual": {
+      "architecture": "graph_peak_dual_split/v1",
+      "coefficient": 0.125,
+      "domain": "all",
+      "scope": "all",
+      "asset": {
+        "path": "graph-peak-multi-decoy-pair.pt",
+        "sha256": "121eb21f559ab7decaad05310ffa2c74ac9399061bf7244e87b5934657dae4cb"
+      },
+      "known_configuration": {
+        "architecture": "graph_peak_dual_known/v1",
+        "asset": {
+          "path": "graph-peak-known-specialization.pt",
+          "sha256": "b8e881e1361c0c196fe4aef78e1847349d5144c6b9bf498a4430429f6e45a5ba"
+        },
+        "coefficient": 0.125,
+        "domain": "known",
+        "scope": "all",
+        "query_batch_size": 256,
+        "score_batch_size": 128,
+        "encoder_max_graphs": 128,
+        "encoder_max_padded_nodes": 8192,
+        "runtime_source": {
+          "path": "graph_peak_dual_known_runtime.py",
+          "sha256": "0f279d456e6ddf3d81447a7a5e89eab04e6dbdaecb220bcc4db2dab7a472b77c"
+        },
+        "model_source": {
+          "path": "graph_peak_dual_model.py",
+          "sha256": "8faf1e2676dd17c09694cd8996dd85b689fd8e7b77c24626d6aaeb7eba3e8a1a"
+        },
+        "cross_model_source": {
+          "path": "graph_peak_cross_model.py",
+          "sha256": "ceb1368c5210eb926c23e65689bed4c886d6730b655b19e32ce5ea07c8c93578"
+        },
+        "graph_model_source": {
+          "path": "molecular_graph_forward_model.py",
+          "sha256": "8e845e8d4399b7b4cbb0e71f305ea218843b2f80be7768e10f2ff14b14b9131e"
+        },
+        "graph_feature_source": {
+          "path": "molecular_graph_features.py",
+          "sha256": "982f281d6b55eda913016c5d294f1a23e4378dcfcb043687d9b8b2353bc70e6d"
+        },
+        "parent_model_source": {
+          "path": "direct_forward_model.py",
+          "sha256": "a6579cf8070056163a54539746e5ac7f792aa52893ab20da25743bd1048c26cc"
+        },
+        "spectrum_feature_source": {
+          "path": "direct_forward_features.py",
+          "sha256": "66519e1c0f5313cd9e7af9e8c9e3ca4548a9c9e6dbdf21b104ba5ff95a3c8369"
+        }
+      },
+      "outside_configuration": {
+        "architecture": "graph_peak_dual/v1",
+        "asset": {
+          "path": "graph-peak-multi-decoy-pair.pt",
+          "sha256": "121eb21f559ab7decaad05310ffa2c74ac9399061bf7244e87b5934657dae4cb"
+        },
+        "coefficient": 0.125,
+        "domain": "outside",
+        "scope": "all",
+        "query_batch_size": 256,
+        "score_batch_size": 128,
+        "encoder_max_graphs": 128,
+        "encoder_max_padded_nodes": 8192,
+        "model_source": {
+          "path": "graph_peak_dual_model.py",
+          "sha256": "8faf1e2676dd17c09694cd8996dd85b689fd8e7b77c24626d6aaeb7eba3e8a1a"
+        },
+        "runtime_source": {
+          "path": "graph_peak_dual_runtime.py",
+          "sha256": "56a7797c95d0d808cdf2e1ad7a58470bc1ff552915783ed72918be445dea3a55"
+        },
+        "cross_model_source": {
+          "path": "graph_peak_cross_model.py",
+          "sha256": "ceb1368c5210eb926c23e65689bed4c886d6730b655b19e32ce5ea07c8c93578"
+        },
+        "graph_model_source": {
+          "path": "molecular_graph_forward_model.py",
+          "sha256": "8e845e8d4399b7b4cbb0e71f305ea218843b2f80be7768e10f2ff14b14b9131e"
+        },
+        "graph_feature_source": {
+          "path": "molecular_graph_features.py",
+          "sha256": "982f281d6b55eda913016c5d294f1a23e4378dcfcb043687d9b8b2353bc70e6d"
+        },
+        "parent_model_source": {
+          "path": "direct_forward_model.py",
+          "sha256": "a6579cf8070056163a54539746e5ac7f792aa52893ab20da25743bd1048c26cc"
+        },
+        "spectrum_feature_source": {
+          "path": "direct_forward_features.py",
+          "sha256": "66519e1c0f5313cd9e7af9e8c9e3ca4548a9c9e6dbdf21b104ba5ff95a3c8369"
+        }
+      },
+      "runtime_source": {
+        "path": "graph_peak_dual_split_runtime.py",
+        "sha256": "7500e425a7dd3af2703c426effd6169018c2c2b6cf5d78c1656abb69f3f8cd2e"
+      }
+    }
+  }
+}

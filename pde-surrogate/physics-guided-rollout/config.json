@@ -1,0 +1,101 @@
+{
+  "width": 48,
+  "depth": 2,
+  "detail_decay": 0.8,
+  "physics": true,
+  "active_tau": 10.0,
+  "kinetic": {
+    "modes": 32,
+    "resolution": 256,
+    "iterations": 6,
+    "cuda_graph": true,
+    "transport": "phase",
+    "observer_weight": 1.0,
+    "observer_ridge": 0.01,
+    "observer_iterations": 12,
+    "quadrature_scale": 0.0001,
+    "quadrature_seed": 20261026,
+    "latent_scale": 0.01,
+    "stream_quadrature": true,
+    "fused_moment_rhs": true
+  },
+  "arena": true,
+  "neural_regularization": {
+    "profile_mix": 0.0,
+    "horizon": 30,
+    "pressure_mix": 0.0,
+    "pressure_start": 10,
+    "pressure_end": 30
+  },
+  "spectral_options": {
+    "gs_scale": 2,
+    "gs_dt": 0.3,
+    "gs_order": 2,
+    "gs_double": true,
+    "cuda_graph": true,
+    "advection_scale": 2,
+    "advection_double": true
+  },
+  "native_rectangular": true,
+  "global_mixing": true,
+  "mean_forecast": {
+    "weight": 0.5,
+    "profile_weight": 0.25,
+    "width": 192,
+    "covariance_features": false
+  },
+  "momentum_pressure": {
+    "weight": 0.05
+  },
+  "statistic_guidance": true,
+  "coarse_forecast": {
+    "width": 192,
+    "weight": 0.25
+  },
+  "translation_ensemble": {
+    "axis": 0,
+    "fractions": [
+      0.0,
+      0.015625,
+      0.03125,
+      0.046875
+    ],
+    "eligibility": "periodic boundary pair; identity for other boundaries",
+    "same_shared_weights_for_every_member_and_case": true,
+    "duplicate_computations_shared": true
+  },
+  "final_nonnegative_fields": [
+    "density",
+    "concentration"
+  ],
+  "density_transport": {
+    "weight": 0.01344492073972926,
+    "cfl": 0.4,
+    "max_substeps": 1024
+  },
+  "model_ensemble": {
+    "coefficients": [
+      1.0
+    ],
+    "share_physical_work": true,
+    "additional_members": []
+  },
+  "latent_state": {
+    "moment": "F6",
+    "coefficient_grid": [
+      16,
+      16
+    ],
+    "scale": 0.01,
+    "alignment_power": 3,
+    "input": "shared all-dataset context encoder on supplied four frames and metadata, evaluated for every case",
+    "parameters_fixed_at_inference": true
+  },
+  "initial_state_encoder": {
+    "width": 48,
+    "depth": 2,
+    "weights": "state_encoder_weights.pt",
+    "every_case": true,
+    "sharing": "one common encoder per case, distinct translation and channel chunk; one recurrent rollout member"
+  }
+}

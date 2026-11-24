@@ -1,0 +1,13 @@
+{
+  "schema": "massspecgym-retrieval-model/v1",
+  "checkpoint": {
+    "path": "model.pt",
+    "sha256": "983068f579f829c65c3f3f63d33319876c383c3150834a6729354d4972a8ce6c",
+    "format": "pytorch"
+  },
+  "model_config": "model_config.json",
+  "training_provenance": {
+    "data": "MassSpecGym v1.5 train fold",
+    "pretrained_assets": []
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "groups": {
+    "d3_bX_center_3_5": {
+      "batch": 4096,
+      "decoder": "full_leak_s",
+      "state": "state/d3_bX_center_3_5.npz"
+    },
+    "d3_bX_center_5_3": {
+      "batch": 4096,
+      "decoder": "full_leak_s",
+      "state": "state/d3_bX_center_5_3.npz"
+    },
+    "d3_bX_center_5_7": {
+      "batch": 4096,
+      "decoder": "full_leak_s",
+      "state": "state/d3_bX_center_5_7.npz"
+    },
+    "d3_bX_center_7_5": {
+      "batch": 4096,
+      "decoder": "full_leak_s",
+      "state": "state/d3_bX_center_7_5.npz"
+    },
+    "d3_bZ_center_3_5": {
+      "batch": 4096,
+      "decoder": "full_leak_s",
+      "state": "state/d3_bZ_center_3_5.npz"
+    },
+    "d3_bZ_center_5_3": {
+      "batch": 4096,
+      "decoder": "full_leak_s",
+      "state": "state/d3_bZ_center_5_3.npz"
+    },
+    "d3_bZ_center_5_7": {
+      "batch": 4096,
+      "decoder": "full_leak_s",
+      "state": "state/d3_bZ_center_5_7.npz"
+    },
+    "d3_bZ_center_7_5": {
+      "batch": 4096,
+      "decoder": "full_leak_s",
+      "state": "state/d3_bZ_center_7_5.npz"
+    },
+    "d5_bX_center_5_5": {
+      "batch": 1024,
+      "buckets": [
+        25
+      ],
+      "decoder": "pmix_leak_s",
+      "fast": 1,
+      "pivq": 1024,
+      "stages": [
+        {
+          "batch": 1024,
+          "tree": [
+            8,
+            1
+          ]
+        },
+        {
+          "batch": 128,
+          "cost": 4.0,
+          "fmix": [
+            8,
+            0,
+            12,
+            2,
+            2,
+            2
+          ],
+          "frac": [
+            0.028,
+            0.033
+          ],
+          "gate": 1.0,
+          "mix": 0.7,
+          "par": "j_"
+        }
+      ],
+      "state": "state/d5_bX_center_5_5.npz"
+    },
+    "d5_bZ_center_5_5": {
+      "batch": 1024,
+      "buckets": [
+        25
+      ],
+      "decoder": "pmix_leak_s",
+      "fast": 1,
+      "pivq": 1024,
+      "stages": [
+        {
+          "batch": 1024,
+          "tree": [
+            8,
+            1
+          ]
+        },
+        {
+          "batch": 128,
+          "cost": 4.0,
+          "fmix": [
+            8,
+            0,
+            12,
+            2,
+            2,
+            2
+          ],
+          "frac": [
+            0.028,
+            0.033
+          ],
+          "gate": 1.0,
+          "mix": 0.7,
+          "par": "j_"
+        }
+      ],
+      "state": "state/d5_bZ_center_5_5.npz"
+    }
+  },
+  "tag": "v16",
+  "time_budget_s": 3000
+}

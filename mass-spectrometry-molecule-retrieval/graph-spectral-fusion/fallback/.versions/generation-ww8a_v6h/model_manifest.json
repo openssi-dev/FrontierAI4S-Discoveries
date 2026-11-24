@@ -1,0 +1,13 @@
+{
+  "schema": "massspecgym-retrieval-model/v1",
+  "checkpoint": {
+    "path": "model.pt",
+    "sha256": "cbbc283ca804879dbf2a2986e221d5fcb2ebfb14a4ca61dd0b877c020ce3175e",
+    "format": "pytorch"
+  },
+  "model_config": "model_config.json",
+  "training_provenance": {
+    "data": "MassSpecGym v1.5 train fold and provided held-out-clean ICEBERG synthetic spectra",
+    "pretrained_assets": []
+  }
+}

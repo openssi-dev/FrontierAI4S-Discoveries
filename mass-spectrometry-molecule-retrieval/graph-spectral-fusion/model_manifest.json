@@ -1,0 +1,13 @@
+{
+  "schema": "massspecgym-retrieval-model/v1",
+  "checkpoint": {
+    "path": "glacier.ckpt",
+    "sha256": "f306da9887cd7f30b348735251a18302c22a53c44aeb0fc2715601e3d7ac2c62",
+    "format": "pytorch"
+  },
+  "model_config": "model_config.json",
+  "training_provenance": {
+    "data": "MassSpecGym v1.5 train fold; fallback data: MassSpecGym v1.5 train fold and provided held-out-clean ICEBERG synthetic spectra; own random initialization lineage; validation selection only; outside simulator continued1000steps with train-only decoys and contrastive weight0.2",
+    "pretrained_assets": []
+  }
+}

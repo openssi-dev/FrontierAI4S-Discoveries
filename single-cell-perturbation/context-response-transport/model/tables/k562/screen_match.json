@@ -1,0 +1,27 @@
+{
+ "between_screen_shift_norm": [
+  4.9412
+ ],
+ "caps": [
+  200,
+  64
+ ],
+ "control_fit_r": 0.999992,
+ "control_share": [
+  0.12429,
+  0.87571
+ ],
+ "control_share_least_squares": [
+  0.12025,
+  0.87975
+ ],
+ "control_share_rule": "counts",
+ "n_sig_check": 0.9999,
+ "screens": [
+  "k562_essential",
+  "k562_gwps"
+ ],
+ "targets_more_capped": 0,
+ "targets_one_capped": 8558,
+ "targets_two_capped": 398
+}
