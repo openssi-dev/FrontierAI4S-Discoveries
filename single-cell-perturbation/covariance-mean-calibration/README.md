@@ -13,7 +13,7 @@ bash .artifacts/covariance-release/infer.sh "$INPUT" .artifacts/covariance-predi
 bash scripts/test-single-cell.sh .artifacts/covariance-release "$INPUT"
 ```
 
-[Model files with checksums](assets.json)
+[Original package folder](https://huggingface.co/datasets/s42chen/sci-run/tree/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/single-cell-perturbation-prediction/single-cell-perturbation-prediction-astra-xhigh-1h100-48h-20261020b/finalization/submission) · [Direct model file links and checksums](assets.json)
 
 ## Refit the response model
 

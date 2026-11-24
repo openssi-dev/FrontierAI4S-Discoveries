@@ -14,7 +14,7 @@ bash scripts/test-tokamak.sh .artifacts/gap-release .artifacts/gap-replay \
   --cases mastu_diverted_hold --seeds 0 --workers 1
 ```
 
-The predictor is the resident `bash .artifacts/gap-release/infer.sh` process. It accepts reset, act and close messages using the `tokamak-policy/v1` protocol. The protocol smoke check exercises the wire format. `test-tokamak.sh` invokes the benchmark's closed-loop evaluator. [Checkpoint link and checksum](assets.json)
+The predictor is the resident `bash .artifacts/gap-release/infer.sh` process. It accepts reset, act and close messages using the `tokamak-policy/v1` protocol. The protocol smoke check exercises the wire format. `test-tokamak.sh` invokes the benchmark's closed-loop evaluator. [Archived controller checkpoint](https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/24/24b1737df9181efa4fc0683873b6f1cdf745ece7b43ce76329d828a3edd13485/checkpoint.zip) · [Asset checksums](assets.json)
 
 ## Refit the flux observer
 

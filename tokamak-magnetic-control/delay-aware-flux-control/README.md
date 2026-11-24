@@ -14,7 +14,7 @@ bash scripts/test-tokamak.sh .artifacts/delay-release .artifacts/delay-replay \
   --cases mastu_diverted_hold --seeds 0 --workers 1
 ```
 
-The predictor is the resident `bash .artifacts/delay-release/infer.sh` process using `tokamak-policy/v1`. [Flux and observer checkpoint files](assets.json)
+The predictor is the resident `bash .artifacts/delay-release/infer.sh` process using `tokamak-policy/v1`. [Flux model](https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/3e/3e4ee58c40f8a38b172e7e03727982beddf7555ce29c1c62548b5893a90d2f8e/model.npz) · [Observer bank](https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/tokamak-magnetic-control/tokamak-magnetic-control-fable52-xhigh-1h100-48h-20261110b/finalization/submission/lq.npz) · [Asset checksums](assets.json)
 
 ## Fit from development equilibria
 

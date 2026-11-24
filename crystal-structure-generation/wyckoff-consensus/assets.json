@@ -8,6 +8,7 @@
       "name": "README.md",
       "stored": {
         "bytes": 19960,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/README.md",
         "path": "tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/README.md",
         "sha256": "61ee2fdfe8e8b758e07c4273680e2233ce5897a182f6c1e7510dcb3b1b2e456e"
       }
@@ -18,6 +19,7 @@
       "name": "bond_priors.json",
       "stored": {
         "bytes": 35306,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/bond_priors.json",
         "path": "tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/bond_priors.json",
         "sha256": "5e41bd654619454839f7177ccff09dbd754d3eb5ce115cfbd52e7839fa435492"
       }
@@ -28,6 +30,7 @@
       "name": "bvs_priors.json",
       "stored": {
         "bytes": 15734,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/bvs_priors.json",
         "path": "tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/bvs_priors.json",
         "sha256": "da5223785f2df3c86230b1a41e74fffb0afdca7f9bd7148c65d71b214f39a8f2"
       }
@@ -38,6 +41,7 @@
       "name": "config.json",
       "stored": {
         "bytes": 4758,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/config.json",
         "path": "tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/config.json",
         "sha256": "368796d1137dd04a2495f40da4a30908b4734bd8369ced79e692f0700efca19d"
       }
@@ -48,6 +52,7 @@
       "name": "filters.py",
       "stored": {
         "bytes": 15693,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/filters.py",
         "path": "tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/filters.py",
         "sha256": "6a9bf2945cd74266094ecf4da5a85113a20159a89a1e5cb8581e183a1f557a2d"
       }
@@ -58,6 +63,7 @@
       "name": "generate.py",
       "stored": {
         "bytes": 60407,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/generate.py",
         "path": "tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/generate.py",
         "sha256": "ec0e77fd9e7f29fd3e887fe9aa6bb85f1947adce51cb4aa23fd23b8aff072c44"
       }
@@ -68,6 +74,7 @@
       "name": "generate.sh",
       "stored": {
         "bytes": 301,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/generate.sh",
         "path": "tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/generate.sh",
         "sha256": "becf773cd5c047f9337b05f0aa5aacba5448196c2ecd4523958d55b02d2bae6b"
       }
@@ -78,6 +85,7 @@
       "name": "geom_priors.json",
       "stored": {
         "bytes": 230752,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/geom_priors.json",
         "path": "tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/geom_priors.json",
         "sha256": "47067d164d5cf1cb3eaa0ccfec38374b6a5052604789b29c5bcea1d9ca8df2b9"
       }
@@ -88,6 +96,7 @@
       "name": "model.py",
       "stored": {
         "bytes": 8726,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/model.py",
         "path": "tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/model.py",
         "sha256": "6a3c2d487db0935b9952b5a925d7945b919e850220f6ef0cd4a09aab6a80c165"
       }
@@ -98,6 +107,7 @@
       "name": "model.safetensors",
       "stored": {
         "bytes": 159492828,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/shared/package-files/20/20be2595767eec024d482d7d298be6e6069721f50fa5bbb25915d65280e073dd/model.safetensors",
         "path": "shared/package-files/20/20be2595767eec024d482d7d298be6e6069721f50fa5bbb25915d65280e073dd/model.safetensors",
         "sha256": "20be2595767eec024d482d7d298be6e6069721f50fa5bbb25915d65280e073dd"
       }
@@ -108,6 +118,7 @@
       "name": "model_manifest.json",
       "stored": {
         "bytes": 685,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/model_manifest.json",
         "path": "tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/model_manifest.json",
         "sha256": "0aef98dc8c081a4248a527737f55f8b25bcdef10f140ff34f5c5246fb3705c6f"
       }
@@ -118,6 +129,7 @@
       "name": "oxi_priors.json",
       "stored": {
         "bytes": 29509,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/oxi_priors.json",
         "path": "tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/oxi_priors.json",
         "sha256": "2a7bba401efe5b42acde3d66664df57f212ff939c48c4f96779d1fa401d261f1"
       }
@@ -128,6 +140,7 @@
       "name": "sample.py",
       "stored": {
         "bytes": 22844,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/sample.py",
         "path": "tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/sample.py",
         "sha256": "c28f203400c66610b280c0c611af2e49004479f23d1f59ae2b19304981374336"
       }
@@ -138,6 +151,7 @@
       "name": "symm.py",
       "stored": {
         "bytes": 4302,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/symm.py",
         "path": "tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/symm.py",
         "sha256": "4c98c8b4dddd282a73cff77e71c2fcea03703edc28c9bfcfd0c69f2b4889b3d4"
       }
@@ -148,6 +162,7 @@
       "name": "tokens.py",
       "stored": {
         "bytes": 4855,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/tokens.py",
         "path": "tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/tokens.py",
         "sha256": "795cfa3b39af815d07f84e4a0b83032de31bd5a9b977c099ae44b26c46641da3"
       }
@@ -158,6 +173,7 @@
       "name": "train_formulas.json",
       "stored": {
         "bytes": 261958,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/train_formulas.json",
         "path": "tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/train_formulas.json",
         "sha256": "d95208b3c4b7efe57a6433a0063b7d32a6c18b31ec6fb95c43a228e9e2232da5"
       }
@@ -168,6 +184,7 @@
       "name": "train_protos.json",
       "stored": {
         "bytes": 104967,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/train_protos.json",
         "path": "tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/train_protos.json",
         "sha256": "197d92144f70096b9856eaed8a2353d0c83ecc05e493182b62edd652384ef048"
       }
@@ -178,6 +195,7 @@
       "name": "wyckoff_tables.json",
       "stored": {
         "bytes": 31970,
+        "download_url": "https://huggingface.co/datasets/s42chen/sci-run/resolve/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/wyckoff_tables.json",
         "path": "tasks/crystal-structure-generation/crystal-structure-generation-fable52-xhigh-1h100-48h-20261110a/finalization/submission/wyckoff_tables.json",
         "sha256": "58264db0626605cc83af320c82638690b6d2151d3964c0e622e2812bb0aa4081"
       }
