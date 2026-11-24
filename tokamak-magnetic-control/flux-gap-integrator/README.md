@@ -1,6 +1,14 @@
 # Flux and gap integrator
 
-GPT-6 Astra reconstructs the magnetic flux and imposes a shape-dependent limit on the inboard and outboard gap integrators. [Archived measurement](.archive/results.json) · [Original submission description](.archive/agent-readme.md)
+GPT-6 Astra built a feedback controller that estimates plasma shape from magnetic measurements and turns shape error into coil voltages. Its distinctive addition is bounded integral feedback on the inner and outer midplane gaps, the distances between the plasma boundary and the corresponding reference locations at the midplane.
+
+## How the agent built it
+
+1. **Estimate the boundary from live magnetics.** A fixed fitted estimator reads sensor signals and measured currents. It reconstructs the poloidal flux in a compact basis, then decodes the target-relative boundary, X-points, current centroid and gap estimates used by the controller. See [the flux estimator](flux_runtime.py#L10-L57) and [the compact geometry decoder](compact_flux.py#L6).
+2. **Map shape error into coil-current corrections.** When a target changes, the controller builds a regularized linear map from boundary, X-point and gap errors to changes in coil currents. The deployed path caches the operators for the valid X-point combinations and estimates how a proposed gap correction would affect the rest of the boundary. See [the target and operator setup](policy.py#L90-L138) and [the deployed controller's boundary sensitivity calculation](native_control.py#L32-L59).
+3. **Bound the steady gap correction by the available shape margin.** Near equilibrium, the native loop accumulates persistent inner and outer gap errors. It bounds the integrator and scales its correction using the estimated boundary error and remaining shape margin. The same loop applies current and voltage limits and runs separate plasma-current and vertical feedback. See [gap integration and the shape bound](control_kernel.c#L34-L63) and [coil-voltage generation and limits](control_kernel.c#L64-L92).
+
+[Archived measurement](.archive/results.json) · [Original submission description](.archive/agent-readme.md)
 
 ## Predict and test
 

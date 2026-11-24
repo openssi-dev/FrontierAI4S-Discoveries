@@ -1,13 +1,14 @@
 # Symmetry-averaged PDENet
 
-Claude Fable 5.2's final submission for pde surrogate.
+Claude Fable 5.2 built PDENet as a learned forecaster for two-dimensional fields across PDE families. Given four observed frames, it predicts blocks of future frames and feeds its own outputs back. Its main idea is to forecast multiple symmetry-equivalent views of each case and average them in the original coordinates.
 
-A conditioned ConvNeXt U-Net predicts four future frames at a time. It uses boundary-aware padding and FiLM on case metadata. Each ensemble member rolls out transformed versions of the same input, undoes the transforms on the predictions and averages the trajectories. The members use different feedback strides and retain the same architecture.
+## How the agent built it
 
-- [pdenet.py](pdenet.py) defines the network and boundary-aware blocks.
-- [core.py](core.py) builds the input features and case conditioning.
-- [sym.py](sym.py) applies field-aware reflections, transpositions and periodic shifts.
-- [predict.py](predict.py) manages feedback, inverse transforms and averaging.
+1. **Condition one architecture on the case.** The agent uses a ConvNeXt-style U-Net with attention at the coarsest resolution. The model gets the recent fields and their differences, along with the grid, boundary conditions and physical constants. The implementation chooses circular or zero padding independently along each axis and uses the metadata to modulate the network's features. See [case feature construction](core.py#L59-L112), [boundary padding](pdenet.py#L15-L29) and [the network](pdenet.py#L145).
+2. **Predict blocks and vary the feedback stride.** The model normalizes channels using the latest context frame and predicts a block of four future frames. Different ensemble members retain different numbers of predicted frames before making the next call. For instance, a stride of two updates the input history sooner than a stride of four. See [one model step](core.py#L114-L133) and [the block rollout](core.py#L144-L164).
+3. **Average forecasts after undoing each symmetry.** The code selects reflections, transpositions or periodic shifts that are valid for a case. It also changes signs or swaps channels when a vector or tensor component requires it. Each prediction is transformed back before averaging. See [the field transformations](sym.py#L30-L65) and [inference-time averaging](predict.py#L107-L142).
+
+[Archived measurement](.archive/results.json) · [Original submission description](.archive/agent-readme.md)
 
 ## Predict with the released weights
 

@@ -1,6 +1,14 @@
 # Covariance and mean calibration
 
-GPT-6 Astra transfers observed responses through the query's basal covariance and calibrates the count matrix it emits. This is the Astra comparison submission requested for this track. [Archived measurement](.archive/results.json) · [Original submission description](.archive/agent-readme.md)
+GPT-6 Astra built this comparison submission for the single-cell CRISPRi benchmark. Given basal cells and requested gene knockdowns, it estimates a target-specific expression shift and then adjusts the emitted cells so that their aggregate expression better matches that shift.
+
+## How the agent built it
+
+1. **Adapt measured responses to the new cells.** For a target present in training, the method weights responses from different source contexts using their affinity to the new basal profile, including expression and gene coverage. It also uses the difference between source and query basal covariance to correct the downstream response while preserving the target's own knockdown. See [source weighting and correction](mixture.py#L67-L108) and [covariance transport](covariance.py#L18).
+2. **Estimate responses for unseen targets.** The predictor looks up similar genes by Gene Ontology (GO) annotations and borrows their measured responses. A fitted semantic ridge model adds a correction using packaged protein embeddings, GO and dependency features. Requests without a usable response can fall back to direct knockdown or sampled basal cells. See [the GO and ridge branches](predict.py#L83-L133) and [the semantic response model](semantic_ridge.py#L6).
+3. **Calibrate the realized count matrix.** The predictor applies the shift in normalized expression space and converts the sampled cells back to counts. A bounded optimization then rescales gene counts to move the realized population means toward the target means. It preserves zero entries and excludes the directly perturbed gene from this correction. See [expression-to-count conversion](predict.py#L168-L194), [the calibration target and CPU/GPU selection](mean_calibration_model.py#L16-L23) and [the sparse solver](count_mean_calibration_cpu.py#L9).
+
+[Archived measurement](.archive/results.json) · [Original submission description](.archive/agent-readme.md)
 
 ## Predict with the submitted checkpoint
 

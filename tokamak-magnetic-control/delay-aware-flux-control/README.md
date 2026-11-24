@@ -1,6 +1,14 @@
 # Delay-aware flux control
 
-Claude Fable 5.2 reconstructs the flux field from magnetics. A bank of observers detects vertical oscillation associated with power-supply delay and switches the vertical controller when needed. [Archived measurement](.archive/results.json) · [Original submission description](.archive/agent-readme.md)
+Claude Fable 5.2 built a feedback controller that turns live magnetic measurements and a requested plasma shape into coil voltages. Its central addition is a way to detect when the measured vertical motion is consistent with a power-supply delay and switch to a controller designed for that delay.
+
+## How the agent built it
+
+1. **Reconstruct flux from the sensors.** The fitted low-rank estimator maps flux loops, magnetic pickups and measured currents to coefficients of a poloidal flux map. The first observation supplies a per-episode offset reference, and missing sensor channels are excluded when the estimator is built. The estimated field gives the controller geometric quantities such as the plasma boundary, midplane gaps and X-points. See [estimator construction](ctl.py#L365-L397) and [geometry recovery](ctl.py#L615-L706).
+2. **Convert shape errors to coil commands.** The controller constructs a local response matrix that approximates how changing the coil currents changes the shape. It blends that response around the requested target and uses a regularized least-squares step to turn geometry errors into coil-current corrections. A separate vertical feedback loop drives the fast vertical actuator. See [response matrix setup](ctl.py#L411-L427), [the least-squares operator](ctl.py#L490-L517) and [shape feedback](ctl.py#L729-L776).
+3. **Watch for delayed vertical motion.** Several observers predict how the plasma would respond under different supply delays. The controller compares their prediction errors while monitoring sustained vertical oscillation. Once the delay hypothesis and the oscillation both pass the configured checks, it switches to that observer's feedback law and widens the tracked boundary slightly. See [the observer comparison and switch](ctl.py#L916-L968).
+
+[Archived measurement](.archive/results.json) · [Original submission description](.archive/agent-readme.md)
 
 ## Predict and test
 

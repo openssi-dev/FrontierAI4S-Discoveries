@@ -1,12 +1,14 @@
 # Physics-guided rollout
 
-GPT-6 Astra's final submission for pde surrogate.
+GPT-6 Astra built a hybrid forecaster for the PDE rollout task. It takes a short history of two-dimensional fields and case metadata, then predicts the fields at future times. A shared learned operator is the starting point, with numerical updates applied where the supplied equations and fields support them.
 
-The autoregressive operator takes short field histories and case metadata, then rolls the fields forward one step at a time. A shared initial-state encoder supplies coefficients for the active-matter solver. Learned mean and coarse forecasts guide the neural rollout, while eligible cases use spectral time stepping, the PDEArena fluid operator, or the active-matter kinetic update.
+## How the agent built it
 
-- [predict.py](predict.py) combines the forecasts, physical updates and projection steps.
-- [model.py](model.py), [state_encoder_model.py](state_encoder_model.py), [mean_model.py](mean_model.py) and [coarse_model.py](coarse_model.py) define the learned components.
-- [spectral.py](spectral.py), [arena.py](arena.py) and [kinetic.py](kinetic.py) contain the numerical updates.
+1. **Advance a window of fields one step at a time.** A neural operator reads the latest field history, identifies channels and boundary conditions from the case metadata, and predicts the next frame. It feeds that frame back for the next step. Separate networks forecast means, spatial profiles and coarse fields, which provide guidance and corrections at different scales. See [the learned operator](model.py#L59-L94) and [the autoregressive loop](predict.py#L20-L60).
+2. **Use numerical updates on supported cases.** The rollout checks whether a case can use a spectral update or the PDEArena operator. When a numerical step is available and finite, its field becomes the next frame. For active matter, a shared initial-state encoder produces coefficients for a kinetic rollout. The valid kinetic frames can replace the corresponding prefix of the learned forecast. See [solver selection and fallback](predict.py#L38-L54), [the initial-state encoder](state_encoder_model.py#L59-L76) and [the active-matter branch](predict.py#L67-L82).
+3. **Correct the remaining trajectory.** The serving loop applies corrections such as mean/profile adjustment or pressure projection where configured. The coarse correction starts after the portion already covered by a physical rollout. See [trajectory corrections](predict.py#L58-L93).
+
+[Archived measurement](.archive/results.json) · [Original submission description](.archive/agent-readme.md)
 
 ## Predict with the released weights
 

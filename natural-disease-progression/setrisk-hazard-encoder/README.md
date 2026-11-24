@@ -1,12 +1,14 @@
 # SetRisk hazard encoder
 
-Claude Fable 5.2's final submission for natural disease progression.
+Claude Fable 5.2 built SetRisk to turn a patient's recorded events up to a cutoff into risk curves for multiple outcomes. Each curve gives the estimated probability by successive time horizons, so the same patient's risk for a given outcome can stay flat or rise as the horizon extends.
 
-SetRisk compresses each patient's cutoff-bounded events into a set of code-level summary tokens. A set-attention encoder and modality-specific pools feed a cumulative-hazard head. It estimates an overall hazard and distributes it over successive time intervals to produce nondecreasing risks. Cross-fitted teacher predictions provide soft labels during training, and serving uses the single student checkpoint.
+## How the agent built it
 
-- [src/prep.py](src/prep.py) fits and applies tokenization and numeric transforms.
-- [src/model.py](src/model.py) defines the set encoder and risk head.
-- [src/train.py](src/train.py) fits teacher and student models, and [src/infer.py](src/infer.py) writes predictions.
+1. **Turn the event history into a set of summary tokens.** The preprocessing code groups each patient's observations by event type and code. A token summarizes how often that event occurred, how recently it occurred, and the distribution of its numerical values when available. The vocabulary and numerical transforms are fitted on training data. See [training-fit artifacts](src/prep.py#L86-L101) and [summary token construction](src/prep.py#L146-L193).
+2. **Learn which events matter for a patient's risk.** A set-attention encoder lets event tokens interact. Masked pooling and learned query vectors summarize the attended set alongside demographic features. The model has two jointly trained expert towers, whose cumulative hazards are combined inside a single deployed network. See [token embedding and attention](src/model.py#L14-L90), [pooling](src/model.py#L91-L118) and [combining the experts](src/model.py#L431-L459).
+3. **Build monotonicity into the output and use cross-fitted supervision.** The hazard head learns a patient-specific hazard scale and allocates nonnegative increments across intervals. Converting the cumulative sum to risk gives a nondecreasing curve by construction. During training, each teacher predicts soft targets on rows it did not train on. The released student learns from those targets and the observed outcomes. See [the hazard construction](src/model.py#L207-L235), [teacher training](src/train.py#L940-L977) and [soft-target loss](src/train.py#L407-L427).
+
+[Archived measurement](.archive/results.json) · [Original submission description](.archive/agent-readme.md)
 
 ## Predict with the released weights
 

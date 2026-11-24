@@ -1,6 +1,14 @@
 # Wyckoff consensus
 
-Claude Fable 5.2 trains a composition-first crystal language model and searches for chemically plausible structures that recur across conditional draws. [Archived measurement](.archive/results.json) · [Original submission description](.archive/agent-readme.md)
+Claude Fable 5.2 built a crystal generator that proposes a chemical formula, samples several structures for that formula, and looks for a structure that comes up repeatedly. The task starts with a request for a set of crystals and ends with CIF files containing lattice parameters and atomic positions.
+
+## How the agent built it
+
+1. **Represent a crystal as a sequence.** The agent trained a decoder-only transformer from scratch on MP-20. Its training sequence starts with the elements and their counts, followed by a space group, symmetry sites, representative coordinates and lattice parameters. A Wyckoff site specifies a set of positions related by the space group's symmetry, so the model can predict one representative instead of listing every atom. See [the crystal tokenizer](tokens.py#L115-L142), [the transformer](model.py#L88) and [the training loss](train/train.py#L18-L43).
+2. **Propose formulas before geometry.** At inference the model first samples elements and stoichiometry. The proposal stage checks for repeated or training-set formulas and uses a fitted oxidation-state prior to favor chemically plausible, charge-neutral compositions. It then holds the accepted element counts fixed while sampling multiple structures for each formula. See [composition selection](generate.py#L343), [oxidation-state scoring](filters.py#L210) and [conditional resampling](generate.py#L716-L730).
+3. **Select by agreement across samples.** The agent groups the draws by their symmetry-site arrangement, then uses a structure matcher to merge equivalent settings among frequent arrangements. It tries high-likelihood members of the winning cluster against geometry and bond checks. The frequency of a structure across independent draws therefore helps decide which candidate to write. See [consensus selection](generate.py#L550-L627) and [structure filters](generate.py#L264-L301).
+
+[Archived measurement](.archive/results.json) · [Original submission description](.archive/agent-readme.md)
 
 ## Predict with the submitted checkpoint
 

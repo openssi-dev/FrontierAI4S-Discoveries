@@ -1,6 +1,14 @@
 # Context response transport
 
-Claude Fable 5.2 fits screen-corrected response tables, transfers them across cell contexts, and renders the resulting changes into a single-cell count matrix. [Archived measurement](.archive/results.json) · [Original submission description](.archive/agent-readme.md)
+Claude Fable 5.2 built a two-stage predictor for the single-cell CRISPRi benchmark. Given unperturbed cells from a new context and a list of requested gene knockdowns, it first predicts the average expression shift for each target, then turns that shift into a matrix of predicted individual cells.
+
+## How the agent built it
+
+1. **Measure clean responses in the training contexts.** For each target and training context, the agent estimates a pseudobulk response, meaning the average change across sampled cells. When a training context combines screens with different control profiles, it subtracts the shift caused by differences in screen composition. It also fits low-rank gene programs to capture groups of genes that respond together. See [screen-matched controls](vcz/tables.py#L30), [per-context tables](vcz/tables.py#L162-L195) and [low-rank fitting](vcz/tables.py#L197-L231).
+2. **Transfer the response to the new basal expression profile.** For measured targets, the predictor pools training-context estimates using uncertainty weights and represents effects as regularized fold changes. This lets the same effect scale with a gene's baseline expression in the new cells. For unmeasured targets, it estimates a response from neighboring targets and training-derived similarities. See [combining context responses](vcz/model.py#L186), [shift estimation and the unseen-target branch](vcz/model.py#L410-L493) and [neighbor transfer](vcz/model.py#L740).
+3. **Render predicted single cells.** The renderer starts from basal gene distributions and uses expression quantiles to fit new marginals to the target means. The pipeline samples basal rows for each request, converts the rendered profiles back to the sampled cells' count scale, and writes a sparse AnnData matrix in the original gene order. See [marginal fitting](vcz/render.py#L64-L80), [cell rendering](vcz/render.py#L327) and [count-scale output](vcz/pipeline.py#L153-L193).
+
+[Archived measurement](.archive/results.json) · [Original submission description](.archive/agent-readme.md)
 
 ## Predict with the submitted checkpoint
 

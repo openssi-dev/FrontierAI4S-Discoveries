@@ -1,12 +1,14 @@
 # Leakage-aware transfer matrix
 
-Claude Fable 5.2's final submission for surface code decoding.
+Claude Fable 5.2 built a decoder that estimates the probability of a logical error from a single run of a surface-code experiment. Its inputs are detection events across repeated measurement rounds and a detector error model, which describes what patterns different faults can produce.
 
-This decoder runs GPU transfer-matrix recurrences over detector error mechanisms. A hidden Markov model extracts per-shot leakage features that shift mechanism priors. Distance-3 cases use an exact joint decoder. Distance-5 cases combine separate basis recurrences through a pivot-tree mixture, with a joint mixture pass for ambiguous shots.
+## How the agent built it
 
-- [src/tmdec/leak.py](src/tmdec/leak.py) computes leakage features, and [src/tmdec/seq2.py](src/tmdec/seq2.py) runs the distance-3 recurrence.
-- [src/tmdec/pmix.py](src/tmdec/pmix.py) and [src/tmdec/ffmix.py](src/tmdec/ffmix.py) implement the distance-5 stages.
-- [src/tmdec/infer.py](src/tmdec/infer.py) groups conditions, runs the decoder and writes predictions.
+1. **Adjust fault probabilities for each shot.** Leakage can make nearby detectors fire over several rounds. The agent runs a two-state hidden Markov model on the detector events to estimate when a qubit is likely to be in a high-error state. Those estimates become features that shift the prior log odds of nearby fault mechanisms. See [the hidden-state posterior](src/tmdec/leak.py#L56-L85), [mechanism features](src/tmdec/leak.py#L87) and [how the decoder uses them](src/tmdec/decoders.py#L263-L295).
+2. **Sum fault explanations along the measurement rounds.** At distance 3, the decoder tracks the pending detector pattern and logical bit jointly as it steps through fault mechanisms. This gives the exact logical posterior under its per-shot model. At distance 5, the decoder processes the two measurement bases separately and couples them by branching on the most uncertain cross-basis patterns. See [the joint recurrence](src/tmdec/seq2.py#L123), [the pivot-tree construction](src/tmdec/pmix.py#L193-L206) and [the distance-5 recurrence](src/tmdec/pmix.py#L346).
+3. **Refine ambiguous shots.** Every distance-5 shot receives an initial prediction. The submission sends shots with probabilities close to one-half to a more expensive decoder that mixes joint boundary states. The inference driver adjusts how much refinement can fit in the runtime budget. See [the refinement gate](src/tmdec/decoders.py#L335-L381), [the joint mixture](src/tmdec/ffmix.py#L90) and [runtime pacing](src/tmdec/infer.py#L16).
+
+[Archived measurement](.archive/results.json) · [Original submission description](.archive/agent-readme.md)
 
 ## Predict with the released weights
 

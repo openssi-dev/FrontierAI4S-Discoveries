@@ -1,12 +1,14 @@
 # Pooled-spectrum consensus
 
-Claude Fable 5.2's final submission for mass spectrometry molecule retrieval.
+Claude Fable 5.2 built a molecule ranker that combines simulated fragments, fingerprints inferred from observed peaks, and evidence from related spectra. Each query provides a tandem mass spectrum and a candidate pool. The final submission returns a ranked list for each query.
 
-The agent combines five GLACIER forward models with five FormulaFormer inverse models. The forward branch matches predicted fragment peaks to observations within instrument tolerances. The inverse branch reads the union of spectra sharing a candidate pool. A train-fold library, an intact-ion term and consensus between related input pools add complementary scores.
+## How the agent built it
 
-- [infer.py](infer.py) combines and aggregates the scores.
-- [inverse.py](inverse.py) and [invrun.py](invrun.py) implement formula annotation, fingerprint inference and shared-pool scoring.
-- [consensus.py](consensus.py), [library.py](library.py) and [ionterm.py](ionterm.py) implement the remaining evidence terms.
+1. **Compare measured fragments to simulated fragments.** Five scratch-trained GLACIER models simulate the spectrum expected from each supported molecule under the instrument, adduct and collision-energy conditions. The ranker assigns predicted peaks to nearby observed peaks within an instrument-specific mass tolerance. Unmatched predicted intensity goes into a separate bin, so extra simulated peaks count against the match. See [forward simulation](infer.py#L312), [peak matching](infer.py#L409-L444) and [ensemble distance calculation](infer.py#L446).
+2. **Infer fingerprints from the candidate formula and observed peaks.** The inverse branch merges compatible observations of a shared candidate pool. For each hypothesized formula, it annotates peaks with possible fragment subformulas and runs five learned FormulaFormer models. Their predictions are compared with the fingerprints of the candidate molecules. See [pool spectrum merging](invrun.py#L60-L126), [fragment annotation](inverse.py#L160-L172), [FormulaFormer](inverse.py#L207) and [candidate distances](inverse.py#L263).
+3. **Combine evidence across spectra.** A training-fold library contributes matches to measured spectra, and an intact-ion term adds evidence based on the expected mass of an unfragmented ion. The consensus step can also transfer candidate evidence between related pools in the same input batch. After fusion, the submission aggregates evidence within a pool and writes complete rankings. See [library scoring](library.py#L125), [the intact-ion term](ionterm.py#L71), [cross-pool consensus](consensus.py#L66) and [pool aggregation](infer.py#L592-L611).
+
+[Archived measurement](.archive/results.json) · [Original submission description](.archive/agent-readme.md)
 
 ## Predict with the released weights
 

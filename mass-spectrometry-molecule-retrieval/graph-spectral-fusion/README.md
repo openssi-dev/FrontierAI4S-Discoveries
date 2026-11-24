@@ -1,13 +1,14 @@
 # Graph–spectral fusion
 
-GPT-6 Astra's final submission for mass spectrometry molecule retrieval.
+GPT-6 Astra built a reranker for tandem mass spectra. Each query comes with measured peaks and a pool of candidate molecules. The submission returns the entire pool in order of plausibility by combining several ways to compare a molecule with its measured spectrum.
 
-The retrieval pipeline fuses forward simulations, inverse fingerprint encoders, adduct and mass evidence, and learned graph–spectrum scores over a candidate pool. It includes compatibility terms from a direct spectrum predictor and a binned inverse CNN. The selected outside-candidate scorer is a graph/peak dual encoder trained with multiple fixed decoys per query.
+## How the agent built it
 
-- [infer.py](infer.py) stages the scorers and fuses their outputs.
-- [graph_peak_dual_model.py](graph_peak_dual_model.py) and [graph_peak_dual_runtime.py](graph_peak_dual_runtime.py) embed candidate graphs and spectra for ranking.
-- [direct_forward_runtime.py](direct_forward_runtime.py), [binned_inverse_runtime.py](binned_inverse_runtime.py) and [candidate_fusion_runtime.py](candidate_fusion_runtime.py) implement the other learned scores.
-- [fallback/](fallback/) contains the packaged fingerprint, composition and spectral-neighbor branch.
+1. **Score the match in both directions.** The forward branch simulates fragment peaks from each supported molecular structure and compares them with the observed peaks. The inverse branch starts with the observed spectrum and estimates which structural fingerprint bits are present in the molecule, alongside composition and mass evidence. A small gate adjusts how much weight the simulation match receives for applicable query–candidate pairs. See [forward simulation and matching](infer.py#L171-L230), [inverse score collection](infer.py#L150-L170) and [score fusion](infer.py#L253-L279).
+2. **Add direct compatibility scores.** The reranker can add graph fragment evidence, a fingerprint-to-spectrum predictor and a spectrum-to-fingerprint CNN. The forward predictor tests how closely a candidate reproduces the spectrum. The inverse predictor tests how many features inferred from the spectrum match the candidate fingerprint. See [reranker integration](graph_fragment_runtime.py#L124-L163), [direct forward scoring](direct_forward_runtime.py#L12) and [binned inverse scoring](binned_inverse_runtime.py#L10).
+3. **Learn a graph–peak similarity for the outside domain.** The final selected branch independently embeds the candidate's molecular graph and the query's peak set. It uses their cosine similarity as another ranking term for queries outside the designated known acquisition conditions. The submission notes document the selected training continuation against multiple fixed decoys per query. See [the dual encoder](graph_peak_dual_model.py#L8-L27), [domain and scoring logic](graph_peak_dual_runtime.py#L10-L31) and [the score update](graph_fragment_runtime.py#L149-L181).
+
+[Archived measurement](.archive/results.json) · [Original submission description](.archive/agent-readme.md)
 
 ## Predict with the released weights
 
