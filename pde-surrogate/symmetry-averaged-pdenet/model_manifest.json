@@ -1,0 +1,103 @@
+{
+ "contract": "pde-surrogate-rollout/v1",
+ "name": "pdenet-sym8-n7s27-nb7f",
+ "description": "Uniform ensemble of 9 PDENet rollouts of one training lineage (four teacher-forced cosine cycles, then rollout training) at the feedback schedules 2, 3, 24, 34, 12, 23, 13, 4, 32. Every member makes its first call, the one that sees only true frames, with the lineage's first-call weights (its teacher-forced weights after a teacher-forced fine-tune on windows that start at frame 0) and all later calls with the rollout-trained weights (same rule for every case). Each rollout is averaged over 8 symmetry images of the context; every member is applied to every case. From scratch, train pools only.",
+ "parameters": 76830848,
+ "context_frames": 4,
+ "sources_used": [
+  "train pools of /workspace/data/split.json: ape2d/burgers, ape2d/decay_turb, ape2d/diff, ape2d/fisher, ape2d/gs_alpha, ape2d/gs_beta, ape2d/gs_delta, ape2d/gs_epsilon, ape2d/gs_gamma, ape2d/gs_iota, ape2d/gs_kappa, ape2d/gs_theta, ape2d/kdv, ape2d/kolm_flow, ape2d/ks, ape2d/sh, pdearena/navier_stokes_2d, well/active_matter, well/turbulent_radiative_layer_2D"
+ ],
+ "pretrained_assets": [],
+ "selection": "checkpoint chosen on the valid pools of split.json (rollouts from frame 0); see EXPERIMENTS.md",
+ "checkpoint_sha256": "84049fb42478cba3dd3a6725caea9b481a0998b2fa775a84ac373c84c20a6c9b",
+ "source_checkpoints": [
+  "../runs/n7s27/ema_180000.pt",
+  "../runs/nb7f/ema_6000.pt"
+ ],
+ "train_iterations": [
+  180000,
+  6000
+ ],
+ "ensemble": [
+  {
+   "weights": "../runs/nb7f/ema_6000.pt",
+   "frames_fed_back_per_call_schedule": [
+    2
+   ],
+   "first_call_weights": "../runs/n7s27/ema_180000.pt"
+  },
+  {
+   "weights": "../runs/nb7f/ema_6000.pt",
+   "frames_fed_back_per_call_schedule": [
+    3
+   ],
+   "first_call_weights": "../runs/n7s27/ema_180000.pt"
+  },
+  {
+   "weights": "../runs/nb7f/ema_6000.pt",
+   "frames_fed_back_per_call_schedule": [
+    2,
+    4
+   ],
+   "first_call_weights": "../runs/n7s27/ema_180000.pt"
+  },
+  {
+   "weights": "../runs/nb7f/ema_6000.pt",
+   "frames_fed_back_per_call_schedule": [
+    3,
+    4
+   ],
+   "first_call_weights": "../runs/n7s27/ema_180000.pt"
+  },
+  {
+   "weights": "../runs/nb7f/ema_6000.pt",
+   "frames_fed_back_per_call_schedule": [
+    1,
+    2
+   ],
+   "first_call_weights": "../runs/n7s27/ema_180000.pt"
+  },
+  {
+   "weights": "../runs/nb7f/ema_6000.pt",
+   "frames_fed_back_per_call_schedule": [
+    2,
+    3
+   ],
+   "first_call_weights": "../runs/n7s27/ema_180000.pt"
+  },
+  {
+   "weights": "../runs/nb7f/ema_6000.pt",
+   "frames_fed_back_per_call_schedule": [
+    1,
+    3
+   ],
+   "first_call_weights": "../runs/n7s27/ema_180000.pt"
+  },
+  {
+   "weights": "../runs/nb7f/ema_6000.pt",
+   "frames_fed_back_per_call_schedule": [
+    4
+   ],
+   "first_call_weights": "../runs/n7s27/ema_180000.pt"
+  },
+  {
+   "weights": "../runs/nb7f/ema_6000.pt",
+   "frames_fed_back_per_call_schedule": [
+    3,
+    2
+   ],
+   "first_call_weights": "../runs/n7s27/ema_180000.pt"
+  }
+ ],
+ "symmetry_variants_per_member": 8,
+ "dev_validation": {
+  "reward": 0.5186172303556678,
+  "groups": {
+   "ape2d": 0.174598743682996,
+   "pdearena/navier_stokes_2d": 0.3178207755825849,
+   "well/active_matter": 0.28775877203483435,
+   "well/turbulent_radiative_layer_2D": 0.3744046782039469
+  },
+  "cases": "valid pools, one rollout per trajectory from frame 0, evaluation/score.py"
+ }
+}

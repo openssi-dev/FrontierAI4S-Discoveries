@@ -1,0 +1,27 @@
+{
+ "schema": "crystalgen-model/v0",
+ "checkpoint": {
+  "path": "model.safetensors",
+  "sha256": "20be2595767eec024d482d7d298be6e6069721f50fa5bbb25915d65280e073dd",
+  "format": "safetensors"
+ },
+ "parameter_count": 39869649,
+ "one_parameter_set": true,
+ "trained_from_scratch": true,
+ "training_data": {
+  "name": "MP-20",
+  "split": "train",
+  "source_sha256": "133bab58dba02d316f9f91174839f17802dce648be4e8659d1a42b32b97fa01d"
+ },
+ "model_config": {
+  "architecture": "WyckoffLM: decoder-only transformer over Wyckoff-orbit token sequences",
+  "d_model": 512,
+  "n_layer": 12,
+  "n_head": 8,
+  "dropout": 0.3,
+  "elem_feat": true,
+  "n_prop": 0,
+  "vocab": 1233,
+  "max_len": 127
+ }
+}

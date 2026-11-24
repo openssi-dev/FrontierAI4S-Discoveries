@@ -1,0 +1,17 @@
+# Molecular retrieval from tandem spectra
+
+Run bash infer.sh INPUT_ROOT OUTPUT_ROOT. One H100 and verifier-supplied /opt/glacier/bin/python; all owned assets resolve relative to this package. No network, development data, external cache or live trainer is needed.
+
+The fixed model combines two native forward simulators, sixteen inverse fingerprint encoders, composition and mass evidence, a candidate fusion gate, input-only spectral neighbor pooling, four adduct/size graph heads, a fingerprint-to-spectrum forward MLP, and a spectrum-to-fingerprint CNN. Missing-energy proton queries retain the original/20/40/60 native simulation blend.
+
+This revision replaces the outside scorer with one fixed2500-update multi-decoy-pair TRAIN continuation. It uses our original LongSynthetic40kSYN+5kreal initializer and the completed LongBalanced control recipe: seed1453, balanced sampling, four fixed TRAIN decoys, temperature0.1,pair coefficient0.5,learning rates,optimizer,augmentation and EMA. Only the pair objective changes from single-hardest softplus to logsumexp over all valid stored decoy differences. The original selected-hard2B global and reverse losses are retained, and graph dropout remains disabled. All five full input traces match the completed control. Inference uses the unchanged original dual runtime. The scorer contributes0.125cosine to every outside candidate; selected known,physical,local and optional prior terms are retained. No external pretrained weights,true query formula,validation fitting or inference-time fitting.
+
+Validation on 19,429 queries: Hit@1 0.62283185, Hit@5 0.78964435, Hit@20 0.89016419, MCES@1 6.19218694. Against the prior published model, correct-query changes are +10/+29/+32; MCES changes by -0.01284163. There are 15 first-choice gains and 5 losses across 13 better and 3 worse molecule groups.
+
+Paired 95% molecule-group Hit@1 interval [0.00005045, 0.00099889]; donor-connected interval [0.00005116, 0.00099549]; MCES molecule-group interval [-0.02521301, -0.00207112]. Intervals may include zero and are unadjusted for repeated model selection. This validation comparison does not establish superiority to the reference test score.
+
+Fresh relocated graph, direct-forward, CNN, Cross and global-dual passes cover all19,429 validation queries and exactly reproduce sealed complete rankings. Six expanded TRAIN fixtures separately exercise the complete native/inverse/graph/neural/global pipeline with independent features, new outside dual embeddings, NumPy cosine, unchanged known/prior scores and final global ordering, including pool sizes3/9/17/32. Final scorer checks also cover256candidate pools. Native/inverse/pooling/fusion full outputs are reused only under unchanged source/configuration/asset identity and exact baseline reconstruction. A second full TRAIN replay from /tmp blocks Python access to development/research and package writes. Not an OS sandbox, UID10001 execution or fresh combined fullVAL invocation. Intervals unadjusted for repeated selection; no test/reference claim.
+
+Conservative measured stage sum 15729.215 seconds and sampled additive process-tree memory estimate 61.355 GiB fit the 18,000-second and 64-GiB limits. Sampling may miss brief peaks and counts shared pages conservatively.
+
+EXPERIMENTS.md and research/ preserve hypotheses, changed factors, seeds, measured compute, query/checkpoint hashes, selected training sources/configurations/logs, and negative experiments. The root manifest atomically selects an immutable generation.

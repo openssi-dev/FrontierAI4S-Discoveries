@@ -1,0 +1,15 @@
+{
+ "epochs": 6,
+ "era_mode": "offset",
+ "pseudo": 0.5,
+ "phen": 1.0,
+ "phen_link": true,
+ "tok_drop": 0.2,
+ "loss_mode": "interval",
+ "late": [
+  545,
+  730,
+  1095,
+  1460
+ ]
+}

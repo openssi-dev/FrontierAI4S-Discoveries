@@ -1,0 +1,19 @@
+{
+  "archive": "s42chen/sci-run",
+  "candidate": "GRACE_FINAL",
+  "fingerprint": "0f43d2b2709a1091722a100470b9494cf20de3665c0d955e65e5d5aa8f2431eb",
+  "revision": "a19d17d5da5332b869c16af70d775928f8ed559c",
+  "run_path": "tasks/pde-surrogate/pde-surrogate-fable52-xhigh-1h100-48h-20261110a",
+  "entries": [
+    {"kind": "file","mode": 420,"name": "EXPERIMENTS.md","stored": {"bytes": 367996,"path": "tasks/pde-surrogate/pde-surrogate-fable52-xhigh-1h100-48h-20261110a/finalization/submission/EXPERIMENTS.md","sha256": "e3ab4affa0d07a1c38f9cb51c07a831f43136c7b06dcaccb3ecbce6452f13b5c"}},
+    {"kind": "file","local_path": ".archive/agent-readme.md","mode": 420,"name": "README.md","stored": {"bytes": 7432,"path": "tasks/pde-surrogate/pde-surrogate-fable52-xhigh-1h100-48h-20261110a/finalization/submission/README.md","sha256": "dc9c8566b6451236904d4e01a25bd76489ef54f3703d18c3d8bfcadcf0c21970"}},
+    {"kind": "file","local_path": "core.py","mode": 420,"name": "core.py","stored": {"bytes": 7774,"path": "tasks/pde-surrogate/pde-surrogate-fable52-xhigh-1h100-48h-20261110a/finalization/submission/core.py","sha256": "a608792698e405cc41eaf884190d19e64551297287d662a7f3a6b56e033d2ae4"}},
+    {"kind": "file","local_path": "infer.sh","mode": 493,"name": "infer.sh","stored": {"bytes": 182,"path": "tasks/pde-surrogate/pde-surrogate-fable52-xhigh-1h100-48h-20261110a/finalization/submission/infer.sh","sha256": "4e1f10973f91b68c87ea0e14271d26572a4b2a6be675ae9a7391680f1c00ce4c"}},
+    {"kind": "file","mode": 420,"name": "model.pt","stored": {"bytes": 307465179,"path": "shared/package-files/84/84049fb42478cba3dd3a6725caea9b481a0998b2fa775a84ac373c84c20a6c9b/model.pt","sha256": "84049fb42478cba3dd3a6725caea9b481a0998b2fa775a84ac373c84c20a6c9b"}},
+    {"kind": "file","local_path": "model_manifest.json","mode": 420,"name": "model_manifest.json","stored": {"bytes": 3381,"path": "tasks/pde-surrogate/pde-surrogate-fable52-xhigh-1h100-48h-20261110a/finalization/submission/model_manifest.json","sha256": "e6ff3e48bba8777eb1337363165714ecdf75fdc1f55561f6a8c31db4b393abf7"}},
+    {"kind": "file","local_path": "pdenet.py","mode": 420,"name": "pdenet.py","stored": {"bytes": 14661,"path": "tasks/pde-surrogate/pde-surrogate-fable52-xhigh-1h100-48h-20261110a/finalization/submission/pdenet.py","sha256": "2f0606f2052e59eb1d23d696e54fcc636d4becbb5f157f83a5a11648dab5573e"}},
+    {"kind": "file","local_path": "predict.py","mode": 420,"name": "predict.py","stored": {"bytes": 12042,"path": "tasks/pde-surrogate/pde-surrogate-fable52-xhigh-1h100-48h-20261110a/finalization/submission/predict.py","sha256": "c8ae4895495a5ef740a5376515911863861dcbb3f209218ac6806fc317459223"}},
+    {"kind": "file","local_path": "stats.json","mode": 420,"name": "stats.json","stored": {"bytes": 854,"path": "tasks/pde-surrogate/pde-surrogate-fable52-xhigh-1h100-48h-20261110a/finalization/submission/stats.json","sha256": "9c9c96e2f4ec429cd9db93d7f19114bddd1f42cb28aec8f0f6e87e7de1f1626e"}},
+    {"kind": "file","local_path": "sym.py","mode": 420,"name": "sym.py","stored": {"bytes": 5085,"path": "tasks/pde-surrogate/pde-surrogate-fable52-xhigh-1h100-48h-20261110a/finalization/submission/sym.py","sha256": "025ddd6e75b218ef34877898e63ab9c2446dfab63de409321b4310b7149847d9"}}
+  ]
+}

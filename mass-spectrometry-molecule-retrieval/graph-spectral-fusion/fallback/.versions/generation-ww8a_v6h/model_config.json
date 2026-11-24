@@ -1,0 +1,209 @@
+{
+  "architecture": "formula-free-peak-transformer",
+  "model": {
+    "width": 384,
+    "layers": 4,
+    "heads": 8,
+    "dropout": 0.1,
+    "frequencies": 64,
+    "max_peaks": 64,
+    "energy_dropout": 0.25,
+    "instrument_dropout": 0.05,
+    "mass_jitter_ppm": 5.0
+  },
+  "fingerprints": "4096 Morgan radius 2 + 2048 RDKit path",
+  "scoring_rule": "idf_cosine",
+  "ranking": "Fixed selected fingerprint scoring rule, block weights0.7 Morgan/0.3 RDKit where applicable",
+  "runtime": "/opt/glacier/bin/python",
+  "ensemble_asset": {
+    "path": "second-model.pt",
+    "sha256": "ba84d1304563cdb301fa4ae1f3068e784f6e56af66ea7ae78ce68ad8caec9e4d"
+  },
+  "ensemble_rule": "Equal arithmetic mean of two independently evaluated IDF candidate scores, then fixed conditional precursor evidence",
+  "outside_checkpoint_weight": 0.5,
+  "outside_inverse_asset": {
+    "path": "outside-model.pt",
+    "sha256": "71c4ee8cf8ccfd5eed8b56875b5a55b21379d32fd4f19b2a33d76dde40c52085"
+  },
+  "inverse_routing": "Known:0.375condition+0.375long23+0.125capacity37final+0.125capacity61final. Outside:0.25condition+0.0625old+0.0625relative37+0.0625capacity37early+0.0625capacity61early+0.0625sparse23+0.0625energy_mask23+0.125sparse37+0.25adduct. Fixed additions: [{\"asset\": {\"path\": \"replacement-relative512_known.pt\", \"sha256\": \"959ce077571b5115ec5452df29bcdafd07e081aca56613009cced08e4ee30d86\"}, \"case\": \"relative512_known\", \"domain\": \"known\", \"old_asset_key\": \"known_capacity_asset\", \"old_checkpoint_sha256\": \"bb18ef93459ac9f2c27d73c1d313aa476b34b871ab959d4d95cf35712876a709\", \"train8_cpu_runtime_class_max_difference\": 0.0, \"training_checkpoint_sha256\": \"959ce077571b5115ec5452df29bcdafd07e081aca56613009cced08e4ee30d86\", \"training_work\": \"peak-relative-capacity-v1\", \"weight\": 0.0625}, {\"asset\": {\"path\": \"replacement-capacity61_long.pt\", \"sha256\": \"e0d3ef5a7aa45317c4f8acd95adad9a7a756210ee74b469c7f0d05c9786800c1\"}, \"case\": \"capacity61_long\", \"domain\": \"known\", \"old_asset_key\": \"known_capacity_replica_asset\", \"old_checkpoint_sha256\": \"1f6c14e3e5c2441bb22e468f06629e171580ace54c6305771cc2c6cb093be750\", \"train8_cpu_runtime_class_max_difference\": 0.0, \"training_checkpoint_sha256\": \"e0d3ef5a7aa45317c4f8acd95adad9a7a756210ee74b469c7f0d05c9786800c1\", \"training_work\": \"peak-capacity-seed61-long-v1\", \"weight\": 0.0625}] Fixed additions: [{\"asset\": {\"path\": \"replacement-capacity_warm_adduct.pt\", \"sha256\": \"47c38156c8dd8d18f6216d42e95a568ac9278a0dbaab50ddad19c7bfb6867ffa\"}, \"case\": \"capacity_warm_adduct\", \"domain\": \"outside\", \"old_asset_key\": \"outside_capacity_replica_asset\", \"old_checkpoint_sha256\": \"1e00f641e802e610ef9e7987042b2ca1e7bba01542f6ff1de05c6f93a1e88ca2\", \"train8_cpu_runtime_class_max_difference\": 0.0, \"training_checkpoint_sha256\": \"47c38156c8dd8d18f6216d42e95a568ac9278a0dbaab50ddad19c7bfb6867ffa\", \"training_work\": \"peak-capacity-adduct-warm-v1\", \"weight\": 0.03125}] Fixed outside ASL replacement0.03125 of legacy seed11 share.",
+  "idf_asset": {
+    "path": "idf.npy",
+    "sha256": "825ffc15a0f640e1d67f647cb0ec2d87e307e58384281df15484f82203d9d6c7",
+    "source": "experimental training molecular fingerprint frequencies only"
+  },
+  "outside_mass_prior_weight": 0.01,
+  "feature_workers": 4,
+  "mass_prior_weight_policy": "Previously selected fixed strength, with train-fitted mass-error parameters",
+  "internal_scores_schema": "candidate-scores/v1",
+  "mass_prior_domain": "released",
+  "mass_prior_weight": 0.05,
+  "mass_prior_asset": {
+    "path": "mass-error-model.json",
+    "sha256": "7f95cff50dbf877a63bb4d6cad6c3092c31f32675c13978a7d8c33f9cd1fe536",
+    "source": "Training-only EM mixture weights over six fixed Cauchy widths; existing training centers. Candidate masses computed from input SMILES."
+  },
+  "known_inverse_asset": {
+    "path": "known-model.pt",
+    "sha256": "8ef34eef5716665b7ca098926281c9f02cb8cc44d6435401aac32dd844a7299b"
+  },
+  "outside_ensemble_asset": {
+    "path": "adduct-model.pt",
+    "sha256": "6cdc73b74b05e533b6bf0900b12afd65631255633db3f26660bd7699beb379b0"
+  },
+  "outside_ensemble_share": 0.5,
+  "outside_replica_asset": {
+    "path": "sparse-replica.pt",
+    "sha256": "274a713c4136b98b38a220ebbd0ac327098375ba02c0728c92e4b681548fee16"
+  },
+  "outside_replica_share": 0.5,
+  "composition_asset": {
+    "path": "composition-head.pt",
+    "sha256": "47a4d0c24db64239246ecfe191029bb33dc584d70c389df66777621167b364a5"
+  },
+  "composition_weight": 0.03,
+  "composition_domain": "outside",
+  "outside_capacity_asset": {
+    "path": "capacity-model.pt",
+    "sha256": "b73dfd30d0fdace71caaad475b61ed6a333180d79e8c889aa6d1a19cb722e90d"
+  },
+  "outside_capacity_weight": 0.125,
+  "known_capacity_asset": {
+    "path": "known-capacity-model.pt",
+    "sha256": "bb18ef93459ac9f2c27d73c1d313aa476b34b871ab959d4d95cf35712876a709"
+  },
+  "known_capacity_weight": 0.25,
+  "outside_capacity_replica_asset": {
+    "path": "capacity-replica-model.pt",
+    "sha256": "1e00f641e802e610ef9e7987042b2ca1e7bba01542f6ff1de05c6f93a1e88ca2"
+  },
+  "outside_capacity_replica_weight": 0.0625,
+  "known_capacity_replica_asset": {
+    "path": "known-capacity-replica-model.pt",
+    "sha256": "1f6c14e3e5c2441bb22e468f06629e171580ace54c6305771cc2c6cb093be750"
+  },
+  "known_capacity_replica_weight": 0.125,
+  "outside_relative_asset": {
+    "path": "relative-model.pt",
+    "sha256": "a7d81e878b07de8aaa6ddae97d879acc9bf0fa18c844c08a53409881bbe16386"
+  },
+  "outside_relative_weight": 0.0625,
+  "outside_energy_mask_asset": {
+    "path": "energy-mask-model.pt",
+    "sha256": "4534e4785380af484d75a5d741d5988526429cd85f6d6cc332fcbade1847ff3f"
+  },
+  "outside_energy_mask_weight": 0.0625,
+  "fixed_inverse_replacements": [
+    {
+      "case": "relative512_known",
+      "asset": {
+        "path": "replacement-relative512_known.pt",
+        "sha256": "959ce077571b5115ec5452df29bcdafd07e081aca56613009cced08e4ee30d86"
+      },
+      "old_asset_key": "known_capacity_asset",
+      "old_checkpoint_sha256": "bb18ef93459ac9f2c27d73c1d313aa476b34b871ab959d4d95cf35712876a709",
+      "domain": "known",
+      "weight": 0.0625,
+      "training_checkpoint_sha256": "959ce077571b5115ec5452df29bcdafd07e081aca56613009cced08e4ee30d86",
+      "training_work": "peak-relative-capacity-v1",
+      "train8_cpu_runtime_class_max_difference": 0.0
+    },
+    {
+      "case": "capacity61_long",
+      "asset": {
+        "path": "replacement-capacity61_long.pt",
+        "sha256": "e0d3ef5a7aa45317c4f8acd95adad9a7a756210ee74b469c7f0d05c9786800c1"
+      },
+      "old_asset_key": "known_capacity_replica_asset",
+      "old_checkpoint_sha256": "1f6c14e3e5c2441bb22e468f06629e171580ace54c6305771cc2c6cb093be750",
+      "domain": "known",
+      "weight": 0.0625,
+      "training_checkpoint_sha256": "e0d3ef5a7aa45317c4f8acd95adad9a7a756210ee74b469c7f0d05c9786800c1",
+      "training_work": "peak-capacity-seed61-long-v1",
+      "train8_cpu_runtime_class_max_difference": 0.0
+    },
+    {
+      "case": "capacity_warm_adduct",
+      "asset": {
+        "path": "replacement-capacity_warm_adduct.pt",
+        "sha256": "47c38156c8dd8d18f6216d42e95a568ac9278a0dbaab50ddad19c7bfb6867ffa"
+      },
+      "old_asset_key": "outside_capacity_replica_asset",
+      "old_checkpoint_sha256": "1e00f641e802e610ef9e7987042b2ca1e7bba01542f6ff1de05c6f93a1e88ca2",
+      "domain": "outside",
+      "weight": 0.03125,
+      "training_checkpoint_sha256": "47c38156c8dd8d18f6216d42e95a568ac9278a0dbaab50ddad19c7bfb6867ffa",
+      "training_work": "peak-capacity-adduct-warm-v1",
+      "train8_cpu_runtime_class_max_difference": 0.0
+    },
+    {
+      "case": "asymmetric_fingerprint",
+      "asset": {
+        "path": "replacement-asymmetric-fingerprint.pt",
+        "sha256": "90dd583c3baa5b4ff08164239fb270f897c0eb6d022ca382638c26b68c0091f8"
+      },
+      "old_asset_key": "ensemble_asset",
+      "old_checkpoint_sha256": "ba84d1304563cdb301fa4ae1f3068e784f6e56af66ea7ae78ce68ad8caec9e4d",
+      "domain": "outside",
+      "weight": 0.03125,
+      "training_checkpoint_sha256": "baf7118588c449cfd15b03dbeebb042b99fcdd9dea2877dac39a6a5bc1382486",
+      "training_work": "peak-depth-enabled-v1",
+      "runtime_conversion": {
+        "arm": "enabled",
+        "seed": 593,
+        "training_examples": 16,
+        "training_rows_sha256": "c16d57218b1ebb5d0b50cf817234e90a95edc670d5b19a65c8a2003a073c5c11",
+        "training_checkpoint_sha256": "baf7118588c449cfd15b03dbeebb042b99fcdd9dea2877dac39a6a5bc1382486",
+        "runtime_checkpoint_sha256": "90dd583c3baa5b4ff08164239fb270f897c0eb6d022ca382638c26b68c0091f8",
+        "runtime_source_sha256": "1fc2e9d3bb7cb98f342fe2dce097279e252df317a962e625af2aa99ac68b5cb8",
+        "layers": 6,
+        "strict_load": true,
+        "logits_and_fingerprints_exact": true,
+        "validation_read": false,
+        "optimizer_steps": 0,
+        "elapsed_seconds": 1.1885860301554203
+      },
+      "continuation_protocol": {
+        "seed": 587,
+        "initial_checkpoint": "/workspace/research/peak-asymmetric-fingerprint-v1/best.pt",
+        "initial_checkpoint_sha256": "09362334283ef5962dc9b529886a33fdea6167d31d9f901fc4ae5ca9428e1a55",
+        "steps": 5000,
+        "learning_rate": 5e-05,
+        "batch_size": 256,
+        "synthetic_fraction": 0.9,
+        "formula_dropout": 0.1,
+        "data_work": "global-formula-data-v1",
+        "data_manifest_sha256": "719380ca1a0f7f41c89a389ab07f73603fed6d63575b073ce29fdc25157a303a",
+        "vocabulary_sha256": "7ceae363a40158b451e665aa61697410edd39e6ba07c9c201a2428a9f4e93178",
+        "optimizer": "AdamW lr5e-5/weightdecay.01;reset/globalclip5;5000fixedupdates",
+        "schedule": "500step warmup; cosine to5percent over5000updates",
+        "ema": "min(.995,(1+step)/(10+step))",
+        "selection": "Final5000EMA only; no intermediateVAL",
+        "sampler": "Unchanged halfuniform/halfnearmass B256,90synthetic/10experimental per100steps; exactsame sampler/mask/common-dropout streams betweenarms.",
+        "loss": "Positive fingerprint BCE unchanged; negative BCE weighted by detached sigmoid(logit)^4. No clipping. Keep the same half/half fingerprint-block normalization, cosine and0.1multi-positive contrastive loss.",
+        "feature_definition": "Unchanged64peak formula-free inputs; disabledformulaadapter retained duringtraining. No newfeatures.",
+        "augmentation": "Unchanged energy/instrument dropout,5ppmcommon+1ppm independent mass jitter,10percent peak dropout and0.1lognormalintensity jitter. Both arms additionally draw the same10percent per-spectrum formula-feature mask. Assignments use unjittered observed masses in both arms.",
+        "arm": "asymmetric_fingerprint",
+        "formula_enabled": false,
+        "negative_focal_gamma": 4.0,
+        "negative_focal_weight_detached": true,
+        "positive_focal_gamma": 0.0,
+        "loss_clipping": false,
+        "depth_change": "Control4attentionblocks versusenabled6; append2standardblocks with attentionprojection andfinalFF linear weights/biases initializedzero. Extra construction andtrainingdropout fork RNG, restoring originalstreams. Alloriginalparameters initialized identically fromselectedownASL149."
+      }
+    }
+  ],
+  "spectral_neighbor_pooling": {
+    "mass_window_da": 0.02,
+    "bin_width_da": 0.02,
+    "bin_offsets_da": [
+      0.0,
+      0.01
+    ],
+    "precursor_exclusion_da": 0.5,
+    "min_fragments": 2,
+    "minimum_cosine": 0.9,
+    "maximum_neighbor_weight": 0.25,
+    "domain": "outside",
+    "neighbors": "all_maximum_cosine_ties"
+  }
+}

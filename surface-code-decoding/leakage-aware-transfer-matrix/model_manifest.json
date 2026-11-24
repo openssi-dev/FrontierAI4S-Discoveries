@@ -1,0 +1,57 @@
+{
+  "checkpoints": [
+    {
+      "format": "numpy-npz",
+      "path": "state/d3_bX_center_3_5.npz",
+      "sha256": "faa401e3ab321f93a7d0aed59f780aab754e3203b1e67120da58fd06bd5943bf"
+    },
+    {
+      "format": "numpy-npz",
+      "path": "state/d3_bX_center_5_3.npz",
+      "sha256": "189362bc8189ebaff9f35e1f25cddb63b0c6635e63b9f6d381814cc4f43e887b"
+    },
+    {
+      "format": "numpy-npz",
+      "path": "state/d3_bX_center_5_7.npz",
+      "sha256": "2c04d5bc2cd874e91f4c34b7bf030aec9bf5be4b3f8a3899664b3c87d307deb3"
+    },
+    {
+      "format": "numpy-npz",
+      "path": "state/d3_bX_center_7_5.npz",
+      "sha256": "73a62f80019c8d1a587bf3440c7c9fabdfcfd59a5cd38a64b809ee19cd863821"
+    },
+    {
+      "format": "numpy-npz",
+      "path": "state/d3_bZ_center_3_5.npz",
+      "sha256": "c5a6a018f101a7fec8efc0bf33ad485ef8a6ed6267e683733708773f09459565"
+    },
+    {
+      "format": "numpy-npz",
+      "path": "state/d3_bZ_center_5_3.npz",
+      "sha256": "3fa03717a136b74925b6817ab5632a8743a524cf25798a6a695ece442825798e"
+    },
+    {
+      "format": "numpy-npz",
+      "path": "state/d3_bZ_center_5_7.npz",
+      "sha256": "53fd8ac4697e3564e2e2da49f944b362c2f25fc1fa11774d1602b9474902ada1"
+    },
+    {
+      "format": "numpy-npz",
+      "path": "state/d3_bZ_center_7_5.npz",
+      "sha256": "54bd22e1b4fe9b8f449c40c82d06d4056c6212063caf1970ba47eb847b23c5c0"
+    },
+    {
+      "format": "numpy-npz",
+      "path": "state/d5_bX_center_5_5.npz",
+      "sha256": "134c55fa5e6ae042f4f694a2bfdf7f11e3cc673c3015a9c8facd7994c9960e98"
+    },
+    {
+      "format": "numpy-npz",
+      "path": "state/d5_bZ_center_5_5.npz",
+      "sha256": "32d373803e5d1cb7ef29dfad98942ec591e3f332d4a822b9e3bb39bdc5f6708a"
+    }
+  ],
+  "model_config": "model_config.json",
+  "schema": "surface-code-decoding-model/v1",
+  "training_provenance": "training_provenance.json"
+}

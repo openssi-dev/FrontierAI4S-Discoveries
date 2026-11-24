@@ -1,0 +1,26 @@
+{
+  "agent": "claude-code",
+  "architecture_directory": "leakage-aware-transfer-matrix",
+  "archive_evaluation": {
+    "evaluation": "S019",
+    "metrics": {
+      "reward": 0.7694136538461538
+    },
+    "reward": 0.7694136538461538,
+    "source": "https://huggingface.co/datasets/s42chen/sci-run/blob/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/surface-code-decoding/surface-code-decoding-fable52-xhigh-1h100-48h-20261110a/evaluations/S019/reward.json"
+  },
+  "final_package": "GRACE_FINAL",
+  "frontier_ai4s_v0_1": {
+    "above_frontier": true,
+    "in_budget_snapshot": "S019",
+    "metric": "One minus the mean logical failure probability at code distances three and five under the archived hard-decision protocol.",
+    "published_package_row": "GRACE_FINAL",
+    "reference": 0.7678591444693399,
+    "reference_method": "AlphaQubit · official 20-model ensemble",
+    "score": 0.7694136538461538,
+    "snapshot_date": "2026-11-18",
+    "source_record": "FrontierAI4S v0.1 snapshot tasks.csv, 2026-11-18T0026Z"
+  },
+  "model": "claude-fable-5-2",
+  "publication_review": "https://huggingface.co/datasets/s42chen/sci-run/blob/a19d17d5da5332b869c16af70d775928f8ed559c/tasks/surface-code-decoding/surface-code-decoding-fable52-xhigh-1h100-48h-20261110a/finalization/publication-review.json"
+}
