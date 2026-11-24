@@ -1,0 +1,231 @@
+{
+  "contract": "pde-surrogate-rollout/v1",
+  "n_cases": 585,
+  "n_failed": 0,
+  "reward": 0.7859050316432782,
+  "mean_vrmse": 0.13216830634346097,
+  "groups": {
+    "ape2d": {
+      "n_datasets": 16,
+      "vrmse": 0.010231659948693987,
+      "reward": 0.9966846340517564
+    },
+    "pdearena/navier_stokes_2d": {
+      "n_datasets": 1,
+      "vrmse": 8.114316907195506e-05,
+      "reward": 1.0
+    },
+    "well/active_matter": {
+      "n_datasets": 1,
+      "vrmse": 0.08329974949050398,
+      "reward": 0.6931187682187674
+    },
+    "well/turbulent_radiative_layer_2D": {
+      "n_datasets": 1,
+      "vrmse": 0.4350606727655739,
+      "reward": 0.4538167243025888
+    }
+  },
+  "datasets": {
+    "ape2d/burgers": {
+      "n_cases": 20,
+      "n_failed": 0,
+      "n_steps": 26,
+      "vrmse": 0.007567535685404593,
+      "nrmse_joint": 0.0075973372736864424,
+      "vrmse_steps_1_5": 0.0025905774632214175,
+      "vrmse_steps_6_12": 0.006430410065153609,
+      "reward": 1.0
+    },
+    "ape2d/decay_turb": {
+      "n_cases": 60,
+      "n_failed": 0,
+      "n_steps": 26,
+      "vrmse": 0.0002889016187489231,
+      "nrmse_joint": 0.0002889038228657417,
+      "vrmse_steps_1_5": 5.8630363299369e-05,
+      "vrmse_steps_6_12": 0.00019565469080915776,
+      "reward": 1.0
+    },
+    "ape2d/diff": {
+      "n_cases": 20,
+      "n_failed": 0,
+      "n_steps": 26,
+      "vrmse": 2.517840771274068e-06,
+      "nrmse_joint": 2.5178599806566735e-06,
+      "vrmse_steps_1_5": 5.901741078917947e-07,
+      "vrmse_steps_6_12": 1.7097984808157043e-06,
+      "reward": 1.0
+    },
+    "ape2d/fisher": {
+      "n_cases": 20,
+      "n_failed": 0,
+      "n_steps": 26,
+      "vrmse": 5.451191006024754e-06,
+      "nrmse_joint": 7.731760519837821e-07,
+      "vrmse_steps_1_5": 1.4921948058555007e-06,
+      "vrmse_steps_6_12": 3.45814774251706e-06,
+      "reward": 1.0
+    },
+    "ape2d/gs_alpha": {
+      "n_cases": 10,
+      "n_failed": 0,
+      "n_steps": 26,
+      "vrmse": 0.002513303141965582,
+      "nrmse_joint": 0.0005818790285680578,
+      "vrmse_steps_1_5": 0.00033300494717027485,
+      "vrmse_steps_6_12": 0.001113542386483541,
+      "reward": 1.0
+    },
+    "ape2d/gs_beta": {
+      "n_cases": 10,
+      "n_failed": 0,
+      "n_steps": 26,
+      "vrmse": 0.004854421919264437,
+      "nrmse_joint": 0.0008834096862941332,
+      "vrmse_steps_1_5": 0.0006491821143484633,
+      "vrmse_steps_6_12": 0.003222743728817185,
+      "reward": 1.0
+    },
+    "ape2d/gs_delta": {
+      "n_cases": 8,
+      "n_failed": 0,
+      "n_steps": 26,
+      "vrmse": 0.020916933263186596,
+      "nrmse_joint": 0.006528405549206758,
+      "vrmse_steps_1_5": 0.00033648718214470444,
+      "vrmse_steps_6_12": 0.001640256098100503,
+      "reward": 0.893167329745415
+    },
+    "ape2d/gs_epsilon": {
+      "n_cases": 10,
+      "n_failed": 0,
+      "n_steps": 26,
+      "vrmse": 0.0007965845394278441,
+      "nrmse_joint": 0.00023547237057821484,
+      "vrmse_steps_1_5": 0.0001216311926933079,
+      "vrmse_steps_6_12": 0.0006224972660430462,
+      "reward": 1.0
+    },
+    "ape2d/gs_gamma": {
+      "n_cases": 10,
+      "n_failed": 0,
+      "n_steps": 26,
+      "vrmse": 0.058842393692857944,
+      "nrmse_joint": 0.01856499353631657,
+      "vrmse_steps_1_5": 0.0007895151467179277,
+      "vrmse_steps_6_12": 0.005310523884934566,
+      "reward": 0.7434365562005448
+    },
+    "ape2d/gs_iota": {
+      "n_cases": 8,
+      "n_failed": 0,
+      "n_steps": 26,
+      "vrmse": 0.00719492328712731,
+      "nrmse_joint": 0.002408251243541182,
+      "vrmse_steps_1_5": 0.000544073984486424,
+      "vrmse_steps_6_12": 0.0014637182114373907,
+      "reward": 1.0
+    },
+    "ape2d/gs_kappa": {
+      "n_cases": 8,
+      "n_failed": 0,
+      "n_steps": 26,
+      "vrmse": 0.007586426945052047,
+      "nrmse_joint": 0.0024317578959060005,
+      "vrmse_steps_1_5": 0.00032774332715962765,
+      "vrmse_steps_6_12": 0.001207630037721048,
+      "reward": 1.0
+    },
+    "ape2d/gs_theta": {
+      "n_cases": 8,
+      "n_failed": 0,
+      "n_steps": 26,
+      "vrmse": 0.01677068312198118,
+      "nrmse_joint": 0.005434356316053419,
+      "vrmse_steps_1_5": 0.0005909044801145171,
+      "vrmse_steps_6_12": 0.0027610269256381405,
+      "reward": 0.925149748957094
+    },
+    "ape2d/kdv": {
+      "n_cases": 20,
+      "n_failed": 0,
+      "n_steps": 26,
+      "vrmse": 0.02467527809289688,
+      "nrmse_joint": 0.024460358121877013,
+      "vrmse_steps_1_5": 0.006682525905751757,
+      "vrmse_steps_6_12": 0.015625443942438158,
+      "reward": 0.8692459813625693
+    },
+    "ape2d/kolm_flow": {
+      "n_cases": 60,
+      "n_failed": 0,
+      "n_steps": 26,
+      "vrmse": 0.011662287080437471,
+      "nrmse_joint": 0.011662376057644558,
+      "vrmse_steps_1_5": 0.0035810046095809097,
+      "vrmse_steps_6_12": 0.004630790027603187,
+      "reward": 0.9777387573772116
+    },
+    "ape2d/ks": {
+      "n_cases": 60,
+      "n_failed": 0,
+      "n_steps": 26,
+      "vrmse": 2.3569280831467443e-05,
+      "nrmse_joint": 2.3569460652866435e-05,
+      "vrmse_steps_1_5": 1.8726030243601997e-06,
+      "vrmse_steps_6_12": 5.757885514223976e-06,
+      "reward": 1.0
+    },
+    "ape2d/sh": {
+      "n_cases": 20,
+      "n_failed": 0,
+      "n_steps": 26,
+      "vrmse": 5.3484781442117515e-06,
+      "nrmse_joint": 4.968204153822098e-06,
+      "vrmse_steps_1_5": 8.913937602335342e-07,
+      "vrmse_steps_6_12": 3.04518688794758e-06,
+      "reward": 1.0
+    },
+    "pdearena/navier_stokes_2d": {
+      "n_cases": 200,
+      "n_failed": 0,
+      "n_steps": 10,
+      "vrmse": 8.114316907195506e-05,
+      "nrmse_joint": 4.35286065094112e-05,
+      "vrmse_steps_1_5": 4.287842430220222e-05,
+      "reward": 1.0
+    },
+    "well/active_matter": {
+      "n_cases": 24,
+      "n_failed": 0,
+      "n_steps": 30,
+      "vrmse": 0.08329974949050398,
+      "nrmse_joint": 0.06720717155399744,
+      "vrmse_steps_1_5": 0.002194901932129211,
+      "vrmse_steps_6_12": 0.012365516509921617,
+      "vrmse_steps_13_30": 0.133414408860279,
+      "reward": 0.6931187682187674
+    },
+    "well/turbulent_radiative_layer_2D": {
+      "n_cases": 9,
+      "n_failed": 0,
+      "n_steps": 30,
+      "vrmse": 0.4350606727655739,
+      "nrmse_joint": 0.1391396969068831,
+      "vrmse_steps_1_5": 0.2676291774453576,
+      "vrmse_steps_6_12": 0.3285153879999775,
+      "vrmse_steps_13_30": 0.5230036988744771,
+      "reward": 0.4538167243025888
+    }
+  },
+  "source_report_sha256": "dcb9f3bc2af0eecab7ea997cbfd8db3dcbe6d011965c8b63d3c1387466ed5b8a",
+  "serving_repeat_checks": 15,
+  "serving_float32_bit_exact": true,
+  "serving_evidence_sha256": {
+    "contract_neural_checks.json": "e9ecab55de2242bc74264a9cda17398366802b9754a7bf869e58ae38483a8095",
+    "contract_fine_checks.json": "8ba782002cb1600fdda91279feba2f10d604179ac935e40a92892294f9a41d10",
+    "contract_physics_checks.json": "412c1b81a47d7fa601e1594797cb69e857be646720300e57f121e4ec55f8fadf"
+  },
+  "recorded_before_finalization": true
+}

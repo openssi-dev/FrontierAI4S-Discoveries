@@ -1,0 +1,18 @@
+{
+  "sparse_k": 100,
+  "inference_batch_size": 128,
+  "workers": 14,
+  "num_bins": 150000,
+  "upper_limit": 1500,
+  "max_observed_peaks": 50,
+  "observed_intensity_threshold": 0.001,
+  "ensemble": "distance",
+  "pool_aggregation": 0.0,
+  "autocast": false,
+  "model": {
+    "pe_embed_k": 14,
+    "embed_elem_group": true,
+    "multi_hop_max_dist": 10
+  },
+  "checkpoint": "model.pt"
+}

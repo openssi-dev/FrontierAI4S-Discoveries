@@ -1,0 +1,1112 @@
+{
+  "contract": "pde-surrogate-rollout/v1",
+  "name": "shared recurrent surrogate with common F6 and F8 context encoder",
+  "description": "One fixed common recurrent main, one jointly all19-dataset-trained common context encoder with two state heads, and fixed shared statistical guides. All components run on every case/translation/channel chunk.",
+  "parameters": 7465845,
+  "context_frames": 4,
+  "sources_used": [
+    "train pools of /workspace/data/split.json; all 19 dataset identifiers",
+    "Independent equation and observation operators checked against training pools; fixed hyperparameters selected on validation.",
+    "Public active-fluid equation description in The Well; independently implemented kinetic moment equations and mathematical Bingham initialization table, verified on training pools.",
+    "Training-pool identification of MAC discretization, viscosity, advection scheme and time/grid metadata conversion for buoyant smoke; independent solver implementation.",
+    "TRAIN-only calibration of one fixed Gray-Scott internal numerical step, confirmed on16 disjoint TRAIN trajectories; no inference fitting."
+  ],
+  "pretrained_assets": [],
+  "checkpoint_sha256": "1d4d7fdf378298ee1a7435c66d9bc91d8d1ac64ebe2309ba3eb6e4d38fdd0975",
+  "training_step": 2000,
+  "seed": 20261127,
+  "selection": "Validation rollouts only; see EXPERIMENTS.md.",
+  "initialization_seed": 20261021,
+  "training_sampling_seed": 20261127,
+  "training_lineage": "/run-state/workspace/research/universal_v1/phase10/initial.pt",
+  "training_config": {
+    "out": "/run-state/workspace/research/universal_v1/phase10",
+    "statistics_package": "/run-state/workspace/research/universal_v1/phase10/fixed_statistics",
+    "index": "/run-state/workspace/research/universal_v1/train_native_trl_index.json",
+    "resume": "/run-state/workspace/research/universal_v1/phase10/initial.pt",
+    "steps": 2000,
+    "dry_run": false,
+    "threads": 4,
+    "encoded_train": "/run-state/workspace/research/latent_state_v1/encoded_train",
+    "physical_every": 8,
+    "physical_steps": 4,
+    "physical_weight": 1.0,
+    "latent_scale": 0.01,
+    "latent_lr_multiplier": 10.0,
+    "width": 48,
+    "depth": 2,
+    "batch": 2,
+    "accumulate": 3,
+    "unroll": 30,
+    "lr": 3e-05,
+    "noise": 0.01,
+    "seed": 20261127,
+    "workers": 6,
+    "save_every": 1000,
+    "group_weights": "0.05,0.075,0.075,0.8"
+  },
+  "added_parameters_seed": 20261024,
+  "active_context_encoder": "fixed angular-state transport, Stokes observation layer, and moment positivity",
+  "active_encoder_source_sha256": "cf75e10045f053d2774594b2423dfbf1c11fcbcbf9852849ab7f6c700bc18f7f",
+  "physical_state_quadrature": {
+    "nodes": 3,
+    "weights": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "phase_scale": 0.0001,
+    "seed": 20261026,
+    "selection": "All24 active valid trajectories: width1e-4 outperforms3e-4 despite the reverse ranking on the first12"
+  },
+  "auxiliary_parameters": 4399120,
+  "mean_forecast": {
+    "parameters": 544587,
+    "seed": 20261210,
+    "step": 2000,
+    "checkpoint_sha256": "3b423a0afbb46bafc914d62daaf8611a1b30ae424b8c517d846cbb93d4d6578c",
+    "training_checkpoint_sha256": "22a571ef85c56dd0afc88c58affb0a413e5b0faeffea004d69d487f8927d1e8a",
+    "source_sha256": "0a9838f53be95270a0e0c0cf9d0c835fe543c2e515e6b57f62272b92dc12b574",
+    "training_config": {
+      "steps": 12000,
+      "batch": 512,
+      "seed": 20261210,
+      "mode": "reflection",
+      "width": 192,
+      "probabilities": [
+        0.1,
+        0.1,
+        0.1,
+        0.7
+      ],
+      "initial_context_probability": 0.5,
+      "learning_rate": 5e-05,
+      "statistic_cache_manifest": {
+        "source": "audited train_native_trl_index.json only",
+        "index_sha256": "27427edbddcce02804ef3bb098649ab058eb64a9564430b08e309d10cba4834c",
+        "records": 10115,
+        "shape": [
+          10115,
+          101,
+          11
+        ],
+        "variance": "population spatial variance; float64 accumulation, float32 storage",
+        "workers": 2
+      },
+      "sources_used": [
+        "ape2d/burgers",
+        "ape2d/decay_turb",
+        "ape2d/diff",
+        "ape2d/fisher",
+        "ape2d/gs_alpha",
+        "ape2d/gs_beta",
+        "ape2d/gs_delta",
+        "ape2d/gs_epsilon",
+        "ape2d/gs_gamma",
+        "ape2d/gs_iota",
+        "ape2d/gs_kappa",
+        "ape2d/gs_theta",
+        "ape2d/kdv",
+        "ape2d/kolm_flow",
+        "ape2d/ks",
+        "ape2d/sh",
+        "pdearena/navier_stokes_2d",
+        "well/active_matter",
+        "well/turbulent_radiative_layer_2D"
+      ],
+      "pretrained_assets": [],
+      "profile_cache_manifest": {
+        "source": "audited train_native_trl_index.json only",
+        "index_sha256": "27427edbddcce02804ef3bb098649ab058eb64a9564430b08e309d10cba4834c",
+        "shape": [
+          10115,
+          101,
+          11,
+          2,
+          16
+        ],
+        "features": "sixteen equal bins of each spatial marginal per channel; float64 averaging, float32 storage",
+        "workers": 2
+      },
+      "inherited_initialization_seed": 20261031,
+      "covariance_projection": "frozen zero",
+      "parent_packaged_checkpoint_sha256": "af0cfd6fa137519bbd329075b23c87c3332e79aba584b7de4027c0b613b2af9a",
+      "parent_manifest": {
+        "parameters": 544587,
+        "seed": 20261201,
+        "step": 6000,
+        "checkpoint_sha256": "af0cfd6fa137519bbd329075b23c87c3332e79aba584b7de4027c0b613b2af9a",
+        "training_checkpoint_sha256": "af45d346835da4722967c22962323bc096b4fbbd9171a79d46a49717ce44abe9",
+        "source_sha256": "0a9838f53be95270a0e0c0cf9d0c835fe543c2e515e6b57f62272b92dc12b574",
+        "training_config": {
+          "steps": 12000,
+          "batch": 512,
+          "seed": 20261201,
+          "mode": "periodic",
+          "width": 192,
+          "probabilities": [
+            0.1,
+            0.1,
+            0.1,
+            0.7
+          ],
+          "initial_context_probability": 0.5,
+          "learning_rate": 5e-05,
+          "statistic_cache_manifest": {
+            "source": "audited train_native_trl_index.json only",
+            "index_sha256": "27427edbddcce02804ef3bb098649ab058eb64a9564430b08e309d10cba4834c",
+            "records": 10115,
+            "shape": [
+              10115,
+              101,
+              11
+            ],
+            "variance": "population spatial variance; float64 accumulation, float32 storage",
+            "workers": 2
+          },
+          "sources_used": [
+            "ape2d/burgers",
+            "ape2d/decay_turb",
+            "ape2d/diff",
+            "ape2d/fisher",
+            "ape2d/gs_alpha",
+            "ape2d/gs_beta",
+            "ape2d/gs_delta",
+            "ape2d/gs_epsilon",
+            "ape2d/gs_gamma",
+            "ape2d/gs_iota",
+            "ape2d/gs_kappa",
+            "ape2d/gs_theta",
+            "ape2d/kdv",
+            "ape2d/kolm_flow",
+            "ape2d/ks",
+            "ape2d/sh",
+            "pdearena/navier_stokes_2d",
+            "well/active_matter",
+            "well/turbulent_radiative_layer_2D"
+          ],
+          "pretrained_assets": [],
+          "profile_cache_manifest": {
+            "source": "audited train_native_trl_index.json only",
+            "index_sha256": "27427edbddcce02804ef3bb098649ab058eb64a9564430b08e309d10cba4834c",
+            "shape": [
+              10115,
+              101,
+              11,
+              2,
+              16
+            ],
+            "features": "sixteen equal bins of each spatial marginal per channel; float64 averaging, float32 storage",
+            "workers": 2
+          },
+          "inherited_initialization_seed": 20261031,
+          "covariance_projection": "frozen zero",
+          "parent_packaged_checkpoint_sha256": "4109196a3aea07aa24c1e1c1d0ea958e6ff3c2fb160260672ec242b44fefc740",
+          "parent_manifest": {
+            "parameters": 544587,
+            "seed": 20261130,
+            "step": 6000,
+            "checkpoint_sha256": "4109196a3aea07aa24c1e1c1d0ea958e6ff3c2fb160260672ec242b44fefc740",
+            "training_checkpoint_sha256": "f55c11a895d7276342e3e3461bf50d34a5e7d5bddfe3a11db4e1f8946c67ceb2",
+            "source_sha256": "0a9838f53be95270a0e0c0cf9d0c835fe543c2e515e6b57f62272b92dc12b574",
+            "training_config": {
+              "steps": 6000,
+              "batch": 512,
+              "seed": 20261130,
+              "mode": "dropout",
+              "width": 192,
+              "probabilities": [
+                0.1,
+                0.1,
+                0.1,
+                0.7
+              ],
+              "initial_context_probability": 0.5,
+              "learning_rate": 0.0001,
+              "statistic_cache_manifest": {
+                "source": "audited train_native_trl_index.json only",
+                "index_sha256": "27427edbddcce02804ef3bb098649ab058eb64a9564430b08e309d10cba4834c",
+                "records": 10115,
+                "shape": [
+                  10115,
+                  101,
+                  11
+                ],
+                "variance": "population spatial variance; float64 accumulation, float32 storage",
+                "workers": 2
+              },
+              "sources_used": [
+                "ape2d/burgers",
+                "ape2d/decay_turb",
+                "ape2d/diff",
+                "ape2d/fisher",
+                "ape2d/gs_alpha",
+                "ape2d/gs_beta",
+                "ape2d/gs_delta",
+                "ape2d/gs_epsilon",
+                "ape2d/gs_gamma",
+                "ape2d/gs_iota",
+                "ape2d/gs_kappa",
+                "ape2d/gs_theta",
+                "ape2d/kdv",
+                "ape2d/kolm_flow",
+                "ape2d/ks",
+                "ape2d/sh",
+                "pdearena/navier_stokes_2d",
+                "well/active_matter",
+                "well/turbulent_radiative_layer_2D"
+              ],
+              "pretrained_assets": [],
+              "profile_cache_manifest": {
+                "source": "audited train_native_trl_index.json only",
+                "index_sha256": "27427edbddcce02804ef3bb098649ab058eb64a9564430b08e309d10cba4834c",
+                "shape": [
+                  10115,
+                  101,
+                  11,
+                  2,
+                  16
+                ],
+                "features": "sixteen equal bins of each spatial marginal per channel; float64 averaging, float32 storage",
+                "workers": 2
+              },
+              "inherited_initialization_seed": 20261031,
+              "covariance_projection": "frozen zero",
+              "parent_packaged_checkpoint_sha256": "41c6fb40a84c8bbc5ff6d59967f47edd293f5f3c2f631611f9e732299ba756ca",
+              "parent_manifest": {
+                "parameters": 544587,
+                "seed": 20261112,
+                "step": 1000,
+                "checkpoint_sha256": "41c6fb40a84c8bbc5ff6d59967f47edd293f5f3c2f631611f9e732299ba756ca",
+                "training_checkpoint_sha256": "7c0852420e06132d6ab7fd50062a31e74d7a64becb1b1509d69967c651a415d4",
+                "source_sha256": "0a9838f53be95270a0e0c0cf9d0c835fe543c2e515e6b57f62272b92dc12b574",
+                "training_config": {
+                  "steps": 6000,
+                  "batch": 512,
+                  "seed": 20261112,
+                  "mode": "periodic",
+                  "width": 192,
+                  "probabilities": [
+                    0.1,
+                    0.1,
+                    0.1,
+                    0.7
+                  ],
+                  "initial_context_probability": 0.5,
+                  "learning_rate": 0.0001,
+                  "augmentation_seed": 20261113,
+                  "statistic_cache_manifest": {
+                    "source": "audited train_native_trl_index.json only",
+                    "index_sha256": "27427edbddcce02804ef3bb098649ab058eb64a9564430b08e309d10cba4834c",
+                    "records": 10115,
+                    "shape": [
+                      10115,
+                      101,
+                      11
+                    ],
+                    "variance": "population spatial variance; float64 accumulation, float32 storage",
+                    "workers": 2
+                  },
+                  "sources_used": [
+                    "ape2d/burgers",
+                    "ape2d/decay_turb",
+                    "ape2d/diff",
+                    "ape2d/fisher",
+                    "ape2d/gs_alpha",
+                    "ape2d/gs_beta",
+                    "ape2d/gs_delta",
+                    "ape2d/gs_epsilon",
+                    "ape2d/gs_gamma",
+                    "ape2d/gs_iota",
+                    "ape2d/gs_kappa",
+                    "ape2d/gs_theta",
+                    "ape2d/kdv",
+                    "ape2d/kolm_flow",
+                    "ape2d/ks",
+                    "ape2d/sh",
+                    "pdearena/navier_stokes_2d",
+                    "well/active_matter",
+                    "well/turbulent_radiative_layer_2D"
+                  ],
+                  "pretrained_assets": [],
+                  "profile_cache_manifest": {
+                    "source": "audited train_native_trl_index.json only",
+                    "index_sha256": "27427edbddcce02804ef3bb098649ab058eb64a9564430b08e309d10cba4834c",
+                    "shape": [
+                      10115,
+                      101,
+                      11,
+                      2,
+                      16
+                    ],
+                    "features": "sixteen equal bins of each spatial marginal per channel; float64 averaging, float32 storage",
+                    "workers": 2
+                  },
+                  "inherited_initialization_seed": 20261031,
+                  "covariance_projection": "frozen zero",
+                  "parent_packaged_checkpoint_sha256": "9a54a1e9b2428fd780ebf547cdf0078747194fd9417e8e8f4a47a88917900834",
+                  "parent_manifest": {
+                    "parameters": 544587,
+                    "seed": 20261108,
+                    "step": 6000,
+                    "checkpoint_sha256": "9a54a1e9b2428fd780ebf547cdf0078747194fd9417e8e8f4a47a88917900834",
+                    "training_checkpoint_sha256": "e268751b6d0d1fa8cfafb6c8b3c61cbe7b926ea08c4468c69ed1ef767b08a9ce",
+                    "source_sha256": "0a9838f53be95270a0e0c0cf9d0c835fe543c2e515e6b57f62272b92dc12b574",
+                    "training_config": {
+                      "steps": 6000,
+                      "batch": 512,
+                      "seed": 20261108,
+                      "mode": "field",
+                      "width": 192,
+                      "probabilities": [
+                        0.1,
+                        0.1,
+                        0.1,
+                        0.7
+                      ],
+                      "initial_context_probability": 0.5,
+                      "learning_rate": 0.0001,
+                      "mean_loss_weight": 0.25,
+                      "profile_loss_weight": 0.75,
+                      "statistic_cache_manifest": {
+                        "source": "audited train_native_trl_index.json only",
+                        "index_sha256": "27427edbddcce02804ef3bb098649ab058eb64a9564430b08e309d10cba4834c",
+                        "records": 10115,
+                        "shape": [
+                          10115,
+                          101,
+                          11
+                        ],
+                        "variance": "population spatial variance; float64 accumulation, float32 storage",
+                        "workers": 2
+                      },
+                      "sources_used": [
+                        "ape2d/burgers",
+                        "ape2d/decay_turb",
+                        "ape2d/diff",
+                        "ape2d/fisher",
+                        "ape2d/gs_alpha",
+                        "ape2d/gs_beta",
+                        "ape2d/gs_delta",
+                        "ape2d/gs_epsilon",
+                        "ape2d/gs_gamma",
+                        "ape2d/gs_iota",
+                        "ape2d/gs_kappa",
+                        "ape2d/gs_theta",
+                        "ape2d/kdv",
+                        "ape2d/kolm_flow",
+                        "ape2d/ks",
+                        "ape2d/sh",
+                        "pdearena/navier_stokes_2d",
+                        "well/active_matter",
+                        "well/turbulent_radiative_layer_2D"
+                      ],
+                      "pretrained_assets": [],
+                      "profile_cache_manifest": {
+                        "source": "audited train_native_trl_index.json only",
+                        "index_sha256": "27427edbddcce02804ef3bb098649ab058eb64a9564430b08e309d10cba4834c",
+                        "shape": [
+                          10115,
+                          101,
+                          11,
+                          2,
+                          16
+                        ],
+                        "features": "sixteen equal bins of each spatial marginal per channel; float64 averaging, float32 storage",
+                        "workers": 2
+                      },
+                      "inherited_initialization_seed": 20261031,
+                      "covariance_projection": "frozen zero",
+                      "parent_packaged_checkpoint_sha256": "de04e185b39b752ad06f9d1b35bfa3ef1653d9c94e5604aaee350c7a78a0f7f0",
+                      "parent_manifest": {
+                        "parameters": 544587,
+                        "seed": 20261105,
+                        "step": 1000,
+                        "checkpoint_sha256": "de04e185b39b752ad06f9d1b35bfa3ef1653d9c94e5604aaee350c7a78a0f7f0",
+                        "training_checkpoint_sha256": "1c547715b94da883224d53fc40a4cc53362a65e59b78328ebb0debc00b7fca73",
+                        "source_sha256": "0a9838f53be95270a0e0c0cf9d0c835fe543c2e515e6b57f62272b92dc12b574",
+                        "training_config": {
+                          "steps": 6000,
+                          "batch": 512,
+                          "seed": 20261105,
+                          "mode": "control",
+                          "width": 192,
+                          "probabilities": [
+                            0.1,
+                            0.1,
+                            0.1,
+                            0.7
+                          ],
+                          "initial_context_probability": 0.5,
+                          "learning_rate": 0.0001,
+                          "mean_loss_weight": 0.25,
+                          "profile_loss_weight": 0.75,
+                          "statistic_cache_manifest": {
+                            "source": "audited train_native_trl_index.json only",
+                            "index_sha256": "27427edbddcce02804ef3bb098649ab058eb64a9564430b08e309d10cba4834c",
+                            "records": 10115,
+                            "shape": [
+                              10115,
+                              101,
+                              11
+                            ],
+                            "variance": "population spatial variance; float64 accumulation, float32 storage",
+                            "workers": 2
+                          },
+                          "sources_used": [
+                            "ape2d/burgers",
+                            "ape2d/decay_turb",
+                            "ape2d/diff",
+                            "ape2d/fisher",
+                            "ape2d/gs_alpha",
+                            "ape2d/gs_beta",
+                            "ape2d/gs_delta",
+                            "ape2d/gs_epsilon",
+                            "ape2d/gs_gamma",
+                            "ape2d/gs_iota",
+                            "ape2d/gs_kappa",
+                            "ape2d/gs_theta",
+                            "ape2d/kdv",
+                            "ape2d/kolm_flow",
+                            "ape2d/ks",
+                            "ape2d/sh",
+                            "pdearena/navier_stokes_2d",
+                            "well/active_matter",
+                            "well/turbulent_radiative_layer_2D"
+                          ],
+                          "pretrained_assets": [],
+                          "profile_cache_manifest": {
+                            "source": "audited train_native_trl_index.json only",
+                            "index_sha256": "27427edbddcce02804ef3bb098649ab058eb64a9564430b08e309d10cba4834c",
+                            "shape": [
+                              10115,
+                              101,
+                              11,
+                              2,
+                              16
+                            ],
+                            "features": "sixteen equal bins of each spatial marginal per channel; float64 averaging, float32 storage",
+                            "workers": 2
+                          },
+                          "covariance_cache_manifest": {
+                            "source": "audited train_native_trl_index.json only",
+                            "index_sha256": "27427edbddcce02804ef3bb098649ab058eb64a9564430b08e309d10cba4834c",
+                            "shape": [
+                              10115,
+                              101,
+                              11,
+                              11
+                            ],
+                            "features": "population spatial cross-channel covariance, centered float64 accumulation and float32 storage",
+                            "workers": 2
+                          },
+                          "inherited_initialization_seed": 20261031,
+                          "new_covariance_initialization": "zero",
+                          "parent_training_checkpoint_sha256": "bdcfcc729a257d0aec15b8e7b2d37214f0f6e267245c4d6c359e0b6663534919"
+                        },
+                        "weight": 0.5,
+                        "profile_weight": 0.25,
+                        "application": "same model evaluated on every case; no inference-time fitting",
+                        "initialization_seed": 20261031,
+                        "new_covariance_initialization": "zero"
+                      },
+                      "objective": "VRMSE of piecewise-constant additive field reconstructed from predicted mean and16-bin axis profiles; include target residual interaction variance"
+                    },
+                    "weight": 0.5,
+                    "profile_weight": 0.25,
+                    "application": "same model evaluated on every case; no inference-time fitting",
+                    "initialization_seed": 20261031,
+                    "new_covariance_initialization": "zero",
+                    "covariance_projection": "frozen zero"
+                  },
+                  "objective": "reconstructed-field VRMSE including unresolved target variance",
+                  "changed_factor": "independent cyclic profile-bin translations on periodic axes"
+                },
+                "weight": 0.5,
+                "profile_weight": 0.25,
+                "application": "same model evaluated on every case; no inference-time fitting",
+                "initialization_seed": 20261031,
+                "new_covariance_initialization": "zero",
+                "covariance_projection": "frozen zero"
+              },
+              "objective": "reconstructed-field VRMSE including unresolved target variance",
+              "changed_factor": "training-only hidden-unit dropout0.1 after each SiLU",
+              "dropout_probability": 0.1,
+              "dropout_seed": 20261131
+            },
+            "weight": 0.5,
+            "profile_weight": 0.25,
+            "application": "same model evaluated on every case; no inference-time fitting",
+            "initialization_seed": 20261031,
+            "new_covariance_initialization": "zero",
+            "covariance_projection": "frozen zero"
+          },
+          "objective": "reconstructed-field VRMSE including unresolved target variance",
+          "changed_factor": "periodic profile augmentation with dropout",
+          "dropout_probability": 0.1,
+          "dropout_seed": 20261202,
+          "augmentation_seed": 20261203
+        },
+        "weight": 0.5,
+        "profile_weight": 0.25,
+        "application": "same model evaluated on every case; no inference-time fitting",
+        "initialization_seed": 20261031,
+        "new_covariance_initialization": "zero",
+        "covariance_projection": "frozen zero"
+      },
+      "objective": "reconstructed-field VRMSE including unresolved target variance",
+      "changed_factor": "horizontal reflection respecting vector/tensor channel signs",
+      "dropout_probability": 0.1,
+      "dropout_seed": 20261211,
+      "augmentation_seed": 20261213,
+      "reflection_seed": 20261212,
+      "reflection_probability": 0.5,
+      "reflection_eligibility": "unforced collocated reflection-symmetric PDEs with periodicX; exclude KdV, forced Kolmogorov and staggered Arena"
+    },
+    "weight": 0.5,
+    "profile_weight": 0.25,
+    "application": "same model evaluated on every case; no inference-time fitting",
+    "initialization_seed": 20261031,
+    "new_covariance_initialization": "zero",
+    "covariance_projection": "frozen zero"
+  },
+  "pressure_decoder_selection": {
+    "source": "nine audited training trajectories; decoder_v1/train_results.json",
+    "selected": {
+      "pressure_mix": 0.0,
+      "pressure_start": 10,
+      "pressure_end": 30,
+      "vrmse": 0.45035355668383237,
+      "per_case": [
+        0.4097622836367706,
+        0.449795821674189,
+        0.4167760604503112,
+        0.44567501722523717,
+        0.4107183622708843,
+        0.4525611117147911,
+        0.5106099087446049,
+        0.4738515847338218,
+        0.48343185970388075
+      ]
+    },
+    "study_parent": {
+      "reward": 0.8102911953122249,
+      "package": "/run-state/workspace/research/universal_v1/profile_forecast_candidate/package",
+      "checkpoint_sha256": "63077f85913445ad106cd0005c404f053416c65c5a52adb2440f49b37be827c6"
+    }
+  },
+  "momentum_pressure": {
+    "weight": 0.05,
+    "source_sha256": "d3375847878444d5b291caefd750aeb3ed765061758683659a9ed1e29becd7c5",
+    "parameters": "fixed momentum balance and mixed-boundary gradient projection; no learned weights",
+    "selection": "single strength selected on nine audited train rollouts"
+  },
+  "statistic_guidance": {
+    "added_parameters": 528,
+    "initialization_seed": 20261101,
+    "type": "learned normalized coarse-field stem injection",
+    "auxiliary_frozen": true
+  },
+  "parent_checkpoint_sha256": "f2428e6dc68d46a87431091b096a2643398cf16b020e4f408af1debbea3c7b39",
+  "coarse_forecast": {
+    "parameters": 787808,
+    "seed": 20261103,
+    "step": 6000,
+    "checkpoint_sha256": "ad9a9996912c63eaaed7aa01423bc8598c9a8c966915b277ab64ce1774027dd3",
+    "training_checkpoint_sha256": "4998f5dd3904a32be09f01f715a28acaa9b4c548c64a6bc9146659691f7c09c1",
+    "source_sha256": "9d7e6a47f0456412160a035ac0fc3acdcab10ef6e7332d46b6cb81b7435fced7",
+    "training_config": {
+      "steps": 12000,
+      "batch": 512,
+      "seed": 20261103,
+      "width": 192,
+      "probabilities": [
+        0.1,
+        0.1,
+        0.1,
+        0.7
+      ],
+      "initial_context_probability": 0.5,
+      "learning_rate": 0.0005,
+      "objective": "variance-normalized coarse interaction root mean square",
+      "statistic_cache_manifest": {
+        "source": "audited train_native_trl_index.json only",
+        "index_sha256": "27427edbddcce02804ef3bb098649ab058eb64a9564430b08e309d10cba4834c",
+        "records": 10115,
+        "shape": [
+          10115,
+          101,
+          11
+        ],
+        "variance": "population spatial variance; float64 accumulation, float32 storage",
+        "workers": 2
+      },
+      "sources_used": [
+        "ape2d/burgers",
+        "ape2d/decay_turb",
+        "ape2d/diff",
+        "ape2d/fisher",
+        "ape2d/gs_alpha",
+        "ape2d/gs_beta",
+        "ape2d/gs_delta",
+        "ape2d/gs_epsilon",
+        "ape2d/gs_gamma",
+        "ape2d/gs_iota",
+        "ape2d/gs_kappa",
+        "ape2d/gs_theta",
+        "ape2d/kdv",
+        "ape2d/kolm_flow",
+        "ape2d/ks",
+        "ape2d/sh",
+        "pdearena/navier_stokes_2d",
+        "well/active_matter",
+        "well/turbulent_radiative_layer_2D"
+      ],
+      "pretrained_assets": [],
+      "coarse_cache_manifest": {
+        "source": "audited train_native_trl_index.json only",
+        "index_sha256": "27427edbddcce02804ef3bb098649ab058eb64a9564430b08e309d10cba4834c",
+        "shape": [
+          10115,
+          101,
+          11,
+          4,
+          16
+        ],
+        "features": "4 by16 equal spatial bins; float64 averaging, float32 storage",
+        "workers": 2
+      }
+    },
+    "weight": 0.25,
+    "application": "same shared branch evaluated on every case; only corrects outputs beyond complete physical prefixes"
+  },
+  "weight_averaging": [
+    {
+      "path": "/run-state/workspace/research/universal_v1/phase8/step002000.pt",
+      "sha256": "f4f874cdc6baf319268fb3a4e1098d23a5a95dd64ab24f691b2642ed66bc2f13",
+      "weight": 0.3333333333333333
+    },
+    {
+      "path": "/run-state/workspace/research/universal_v1/phase8/step003000.pt",
+      "sha256": "0dea40d03d97c8f0a5278bb1f775165160d88e81ac22c030a72eec31ae86c3b9",
+      "weight": 0.3333333333333333
+    },
+    {
+      "path": "/run-state/workspace/research/universal_v1/phase8/step004000.pt",
+      "sha256": "b23aa07f1db6bbf6511d6dee1b60d2e424f7e22fadf36fa1aa2530235752c9f9",
+      "weight": 0.3333333333333333
+    }
+  ],
+  "translation_ensemble": {
+    "axis": 0,
+    "fractions": [
+      0.0,
+      0.015625,
+      0.03125,
+      0.046875
+    ],
+    "eligibility": "periodic boundary pair; identity for other boundaries",
+    "same_shared_weights_for_every_member_and_case": true,
+    "duplicate_computations_shared": true
+  },
+  "final_output_projection": {
+    "nonnegative_fields": [
+      "density",
+      "concentration"
+    ],
+    "position": "after complete forecast, all corrections and any translation average",
+    "new_parameters": 0,
+    "new_seed": null,
+    "selection": "TRAIN physical support check, then full585 VALID comparison"
+  },
+  "density_transport": {
+    "weight": 0.01344492073972926,
+    "cfl": 0.4,
+    "max_substeps": 1024,
+    "position": "after complete forecast and any final support projection",
+    "coefficient_selection": "fit nine TRAIN trajectories, confirm on other63 without refitting",
+    "new_network_parameters": 0,
+    "new_seed": null,
+    "velocities": "model forecasts and last supplied context frame only",
+    "eligibility": "density/pressure/velocity0/velocity1 fields, periodic-X/open-Y boundaries; no dataset-name dispatch",
+    "fit_sha256": "b2c10f15d9254fc75403d352f9cd5eec7ad5da068c993d8d85ff34a9c57eeaab",
+    "confirmation_sha256": "fa58c35be33c927994bfe6dfe19d87fd9ba844fc22bafacd7344dfc4681718bb",
+    "operator_sha256": "333282ccf0670158e8e145adc051723a0486403b8d32424f0076f67050419cac"
+  },
+  "initial_state_encoder": {
+    "parameters": 3066823,
+    "checkpoint_sha256": "e5d00d1e79d7e8d2b63f8a19f106a1e40f299f4308a6563cd84dc1768321ebbf",
+    "training_seed": 20270314,
+    "physical_sampling_seed": 20270315,
+    "training_step": 1000,
+    "all19_dataset_joint_training": true,
+    "every_case_every_distinct_translation_every_channel_chunk": true,
+    "runtime_weights": "state_encoder_weights.pt",
+    "runtime_module": "state_encoder_model.py",
+    "experiment": "E177",
+    "initial_checkpoint_sha256": "75058736d6c1de9162ea22450c212cc6c9bbd95fafe75c048d02b95597468ff1",
+    "training_artifact_sha256": "6c26bf09fa1b84f040acabdcf09a90451445d6c26f9d3e98046f9ebfe94a2f44",
+    "plan_protocol_sha256": "8c86a2b635dc944e7b8123045113b49b0d678e90a50eb96393168e696c055b51",
+    "additional_parameters": 98,
+    "coefficient_count": 4,
+    "coefficient_grid": [
+      16,
+      16
+    ],
+    "physical_loss_steps": 4,
+    "physical_every": 8,
+    "no_pretrained_assets": true,
+    "source_sha256": "cde68f632a03549638c41b134ca636fdfa6dadce392301facadfb8a4de7e1dfb",
+    "no_new_training_or_fitting": false,
+    "initial_training_checkpoint_sha256": "75058736d6c1de9162ea22450c212cc6c9bbd95fafe75c048d02b95597468ff1",
+    "parent_encoder_sha256": "0fc425a0cf92a0d25cc8beae5b2cb291cef63f56f6c17c7f9ebd84342e06848d",
+    "parent_encoder_lineage": {
+      "parameters": 3066725,
+      "checkpoint_sha256": "0fc425a0cf92a0d25cc8beae5b2cb291cef63f56f6c17c7f9ebd84342e06848d",
+      "source_sha256": "191980dbe7b1afe2972ba9749a520d781f28d0e30aa9fa6fc348cd74252ef6cb",
+      "training_seed": 20261127,
+      "physical_sampling_seed": 20261128,
+      "training_step": 1000,
+      "all19_dataset_joint_training": true,
+      "no_new_training_or_fitting": true,
+      "initial_training_checkpoint_sha256": "1a082bab4c1db8eae9a5c0fb6fa8cec159de67ba2e7ec9b9b7abe800844c8989",
+      "latent_training_lineage": {
+        "added_parameters": 98,
+        "initialization_seed": 20261126,
+        "initialization": "all zero",
+        "training_started": true,
+        "moment": "F6",
+        "same_shared_backbone_and_head_computed_for_every_case": true,
+        "parent_main_sha256": "1f24abcc814d6b2fff9a530b350ee4d8cffc8c80cb9374bfee6509c02ae0bd61",
+        "training_step": 1000,
+        "training_seed": 20261127,
+        "joint_all19_dataset_objective": true,
+        "physical_loss_steps": 4,
+        "cache_records": 175,
+        "encoder_audit": {
+          "encoder_sha256": "cf75e10045f053d2774594b2423dfbf1c11fcbcbf9852849ab7f6c700bc18f7f",
+          "table_sha256": "c15422efd9b5a805d02d54d983436d9852349315907371abd63971c11c18bd35",
+          "split_sha256": "00ffcf0501876f3e971f4252a71113ef252e7d80f2ee0f252f5440af4a548ea6",
+          "records_sha256": "ebba431d6f31a3a9f12de4097e6ec83ef539b2ecdfc3bc517a5dabae214cb9a5",
+          "verified_records": 175,
+          "all_record_hashes_checked": true,
+          "physical_kernel_sha256": "9e43ce59ad86762987b5dbfc765c54a477d7abdae27b4c59566beadb1b0d5f75"
+        }
+      },
+      "every_case_every_distinct_translation_every_channel_chunk": true,
+      "runtime_weights": "state_encoder_weights.pt",
+      "runtime_module": "state_encoder_model.py"
+    },
+    "training_protocol_sha256": "11932f30aa21c00d02bee9e048cbf500711290c78b0fbfce9e2bd7ce4e391fc4",
+    "latent_training_lineage": {
+      "experiment": "E177",
+      "moments": [
+        "F6",
+        "F8"
+      ],
+      "head_parameters": 196,
+      "added_parameters_relative_to_parent": 98,
+      "initialization": {
+        "F6": "Exact selected E0601k encoder continuation",
+        "F8": "98 exactly zero parameters, isolated CPU RNG seed20270314"
+      },
+      "training_started": true,
+      "training_step": 1000,
+      "training_seed": 20270314,
+      "physical_sampling_seed": 20270315,
+      "same_shared_backbone_and_both_heads_computed_for_every_case": true,
+      "F6": "Original Cartesian increment .01*c*alignment^3*(tanh(real)+i*tanh(imag))",
+      "F8": ".01*c*alignment^4*exp(4i arg F2)*(tanh(real)+i*tanh(imag)), afterF6/beforeoriginalquadrature",
+      "F8_increment_bound": "sqrt(2)*.01*c*alignment^4; not a general joint-moment realizability projection",
+      "resampling": "Original F6 two-channel FFT batch preserved; F8 resampled separately",
+      "shared_helper_sha256": "381a36274829cb3fbec00999bf64609f2347debd63d70cfc310ae6be2190f864",
+      "physical_loss_steps": 4,
+      "physical_every": 8,
+      "physical_weight": 1.0,
+      "joint_all19_dataset_objective": true,
+      "cache_records": 175,
+      "training_protocol_sha256": "11932f30aa21c00d02bee9e048cbf500711290c78b0fbfce9e2bd7ce4e391fc4",
+      "parent_latent_lineage": {
+        "added_parameters": 98,
+        "initialization_seed": 20261126,
+        "initialization": "all zero",
+        "training_started": true,
+        "moment": "F6",
+        "same_shared_backbone_and_head_computed_for_every_case": true,
+        "parent_main_sha256": "1f24abcc814d6b2fff9a530b350ee4d8cffc8c80cb9374bfee6509c02ae0bd61",
+        "training_step": 1000,
+        "training_seed": 20261127,
+        "joint_all19_dataset_objective": true,
+        "physical_loss_steps": 4,
+        "cache_records": 175,
+        "encoder_audit": {
+          "encoder_sha256": "cf75e10045f053d2774594b2423dfbf1c11fcbcbf9852849ab7f6c700bc18f7f",
+          "table_sha256": "c15422efd9b5a805d02d54d983436d9852349315907371abd63971c11c18bd35",
+          "split_sha256": "00ffcf0501876f3e971f4252a71113ef252e7d80f2ee0f252f5440af4a548ea6",
+          "records_sha256": "ebba431d6f31a3a9f12de4097e6ec83ef539b2ecdfc3bc517a5dabae214cb9a5",
+          "verified_records": 175,
+          "all_record_hashes_checked": true,
+          "physical_kernel_sha256": "9e43ce59ad86762987b5dbfc765c54a477d7abdae27b4c59566beadb1b0d5f75"
+        },
+        "implementation": "separate fixed 1k common context encoder; the 2k main rollout backbone has no unused latent head"
+      }
+    },
+    "training_config": {
+      "out": "/run-state/workspace/research/eighth_state_training_v1/run",
+      "statistics_package": "/run-state/workspace/research/eighth_state_training_v1/parent",
+      "index": "/run-state/workspace/research/universal_v1/train_native_trl_index.json",
+      "resume": "/run-state/workspace/research/eighth_state_training_v1/initial.pt",
+      "steps": 1000,
+      "dry_run": false,
+      "threads": 4,
+      "encoded_train": "/run-state/workspace/research/latent_state_v1/encoded_train",
+      "physical_every": 8,
+      "physical_steps": 4,
+      "physical_weight": 1.0,
+      "latent_scale": 0.01,
+      "latent_lr_multiplier": 10.0,
+      "width": 48,
+      "depth": 2,
+      "batch": 2,
+      "accumulate": 3,
+      "unroll": 30,
+      "lr": 3e-05,
+      "noise": 0.01,
+      "seed": 20270314,
+      "workers": 6,
+      "save_every": 500,
+      "group_weights": ".05,.075,.075,.8"
+    }
+  },
+  "latent_state": {
+    "experiment": "E177",
+    "moments": [
+      "F6",
+      "F8"
+    ],
+    "head_parameters": 196,
+    "added_parameters_relative_to_parent": 98,
+    "initialization": {
+      "F6": "Exact selected E0601k encoder continuation",
+      "F8": "98 exactly zero parameters, isolated CPU RNG seed20270314"
+    },
+    "training_started": true,
+    "training_step": 1000,
+    "training_seed": 20270314,
+    "physical_sampling_seed": 20270315,
+    "same_shared_backbone_and_both_heads_computed_for_every_case": true,
+    "F6": "Original Cartesian increment .01*c*alignment^3*(tanh(real)+i*tanh(imag))",
+    "F8": ".01*c*alignment^4*exp(4i arg F2)*(tanh(real)+i*tanh(imag)), afterF6/beforeoriginalquadrature",
+    "F8_increment_bound": "sqrt(2)*.01*c*alignment^4; not a general joint-moment realizability projection",
+    "resampling": "Original F6 two-channel FFT batch preserved; F8 resampled separately",
+    "shared_helper_sha256": "381a36274829cb3fbec00999bf64609f2347debd63d70cfc310ae6be2190f864",
+    "physical_loss_steps": 4,
+    "physical_every": 8,
+    "physical_weight": 1.0,
+    "joint_all19_dataset_objective": true,
+    "cache_records": 175,
+    "training_protocol_sha256": "11932f30aa21c00d02bee9e048cbf500711290c78b0fbfce9e2bd7ce4e391fc4",
+    "parent_latent_lineage": {
+      "added_parameters": 98,
+      "initialization_seed": 20261126,
+      "initialization": "all zero",
+      "training_started": true,
+      "moment": "F6",
+      "same_shared_backbone_and_head_computed_for_every_case": true,
+      "parent_main_sha256": "1f24abcc814d6b2fff9a530b350ee4d8cffc8c80cb9374bfee6509c02ae0bd61",
+      "training_step": 1000,
+      "training_seed": 20261127,
+      "joint_all19_dataset_objective": true,
+      "physical_loss_steps": 4,
+      "cache_records": 175,
+      "encoder_audit": {
+        "encoder_sha256": "cf75e10045f053d2774594b2423dfbf1c11fcbcbf9852849ab7f6c700bc18f7f",
+        "table_sha256": "c15422efd9b5a805d02d54d983436d9852349315907371abd63971c11c18bd35",
+        "split_sha256": "00ffcf0501876f3e971f4252a71113ef252e7d80f2ee0f252f5440af4a548ea6",
+        "records_sha256": "ebba431d6f31a3a9f12de4097e6ec83ef539b2ecdfc3bc517a5dabae214cb9a5",
+        "verified_records": 175,
+        "all_record_hashes_checked": true,
+        "physical_kernel_sha256": "9e43ce59ad86762987b5dbfc765c54a477d7abdae27b4c59566beadb1b0d5f75"
+      },
+      "implementation": "separate fixed 1k common context encoder; the 2k main rollout backbone has no unused latent head"
+    }
+  },
+  "gray_scott_step_calibration": {
+    "experiment": "E135",
+    "only_runtime_change": "spectral_options.gs_dt",
+    "value": 0.3,
+    "fit_cases": 8,
+    "confirmation_cases": 16,
+    "fitted_hyperparameters": 1,
+    "seed": null,
+    "source": "Authorized TRAIN trajectories only; all16 confirmation trajectories disjoint from numerical calibration.",
+    "protocol_sha256": "20652105184e5e2d647d1c63a152fcce3f2e268d2b54f0edef2abbc777a6c3f9",
+    "results_sha256": "8212907045dca01e17b05d08e554211574bb49260b846891473d2003c310852e",
+    "interpretation": "Effective prediction-error calibration, not a claim of improved numerical integration accuracy."
+  },
+  "stream_quadrature": {
+    "parameters": 0,
+    "optimizer_updates": 0,
+    "new_seed": null,
+    "streams": 3,
+    "arithmetic": "unchanged independent single-node kernels, encoding, original per-node guards, common valid prefix and ordered average",
+    "fallback": "original sequential implementation when disabled or on CPU",
+    "scope": "only fixed physical scheduling; all shared neural members and encoder still apply every case",
+    "kinetic_sha256": "8f1092e6230d06687d03cba34f42df28040f9c2b60638ba6d2b8143e099d01a1",
+    "original_kinetic_sha256": "b6a21c76e2f3012a3c56fff1c7f38df6df184b5067a3453e536ed3fd9a289741",
+    "training_timing_result_sha256": "a0865ab58fb3ed97127ebd29f0f60b482ee70139d835675caae95ae01adc0602"
+  },
+  "composition": {
+    "experiment": "E177",
+    "fixed_parent": "/run-state/workspace/research/eighth_state_training_v1/parent",
+    "fixed_main_sha256": "1d4d7fdf378298ee1a7435c66d9bc91d8d1ac64ebe2309ba3eb6e4d38fdd0975",
+    "all_components_apply_to_every_case": true,
+    "changed_components": [
+      "common encoder body/F6 weights",
+      "98-parameter F8 head",
+      "F8 state injection"
+    ],
+    "fixed_components": [
+      "main recurrent model",
+      "all shared guides",
+      "all physical solvers and quadrature settings"
+    ],
+    "selection": "Only500/1000: fresh24active plus strict561nonactive, full585/81,15exact repeats and actual-current-best."
+  },
+  "execution_optimization": {
+    "experiment": "E156",
+    "parent": "E151",
+    "optimizer_updates": 0,
+    "new_seed": null,
+    "component": "E149 exact pointwise RHS, unchanged FFTs, integration and guards",
+    "protocol_sha256": "5348619786ff18eb2cc43d9c55150d6314388628099de9ba20f325d6764c29d5",
+    "parent_assets": {
+      "regularize.py": "7378d88b3ecf006daec5f66f14f083182842510523ba6263b116c55eef3a54a4",
+      "coarse_weights.pt": "ad9a9996912c63eaaed7aa01423bc8598c9a8c966915b277ab64ce1774027dd3",
+      "bingham_table.npy": "c15422efd9b5a805d02d54d983436d9852349315907371abd63971c11c18bd35",
+      "physical_cache.py": "0b3b7ae4a6941124fa032ad7520c8322cdb147a2ffc692ee5a0915d684fa3a92",
+      "mean_weights.pt": "3b423a0afbb46bafc914d62daaf8611a1b30ae424b8c517d846cbb93d4d6578c",
+      "infer.sh": "5b6f539cea50db9931e34e75e92e50a3f204761d81a6e49fd5a693ed00b0748b",
+      "config.json": "681aafd0536512feadb6d7fe174f692c250127e9276f2248c8867390b770b1be",
+      "mean_model.py": "0a9838f53be95270a0e0c0cf9d0c835fe543c2e515e6b57f62272b92dc12b574",
+      "predict.py": "d65ac5e825433f6c88e7a96503051f6df109a98d546003ed677a76eb365ae5f5",
+      "state_encoder_weights.pt": "0fc425a0cf92a0d25cc8beae5b2cb291cef63f56f6c17c7f9ebd84342e06848d",
+      "coarse_model.py": "9d7e6a47f0456412160a035ac0fc3acdcab10ef6e7332d46b6cb81b7435fced7",
+      "weights.pt": "1d4d7fdf378298ee1a7435c66d9bc91d8d1ac64ebe2309ba3eb6e4d38fdd0975",
+      "numerics.py": "4a6a9f7059b1470862ca89479e6c170e45926d2a82fce00cff27d65bb3c55ab5",
+      "kinetic.py": "8f1092e6230d06687d03cba34f42df28040f9c2b60638ba6d2b8143e099d01a1",
+      "density_transport.py": "333282ccf0670158e8e145adc051723a0486403b8d32424f0076f67050419cac",
+      "spectral.py": "d7ecb9104495b38f1cb5ef9ce0bd77a93e46f877a5437dcb1bce6dbe1d676267",
+      "momentum.py": "d3375847878444d5b291caefd750aeb3ed765061758683659a9ed1e29becd7c5",
+      "state_encoder_model.py": "191980dbe7b1afe2972ba9749a520d781f28d0e30aa9fa6fc348cd74252ef6cb",
+      "make_bingham_table.py": "d2c8c99b3c00274a52c3a9aa8ba33aaef061780ab52b2ff300f97b04eac3c489",
+      "constraints.py": "a23aecfa786fcc50579a93f3210458d5e7f88c76ca555601cf5bc1c281bb067e",
+      "model.py": "b64996ecc051e69ab1ea5ef20c2eefa1316a7152d414d515c83f50d41d643e12",
+      "launch.py": "d379c5838b78c1652ef676830639fed4346635ed2badca96d09dfe65e8f67e43",
+      "arena.py": "8698db7af606bd40d07a66e04729d556b091a4619b5edb245a36c10d7f4df57c"
+    },
+    "fused_assets": {
+      "kinetic.py": "8ddd84aedf2b9ba0ad44e8110a45b0ddcb163115837c0b00edbcb93fbf57bad7",
+      "kernel.py": "35bd675f1d22c5231b828bb9c0359a68970d8e90452f4dde191b13700a0d0034",
+      "fused_ops.py": "80b98fd6affaf4e36d317225a16541fc33d9fb1e953a692a717adc580cc5b2b3",
+      "pointwise_reference.py": "0d09718bf0ef69fbc84dffcb7565ce910bbad795402eaf9d60ce818763603cf5",
+      "adjacent_cache.py": "8a261e24c8dddfd5bba5b77a6ab6913ebf659e5acd30bae6d5a3711e1c5cc2a4"
+    },
+    "selection": "Exact complete predictions and fixed cold-process timing gate, then all24 active VALID replay and strict561 nonactive reuse; unchanged full585 reward required.",
+    "fallback": "Original whole integrator on CPU, disabled flag or unavailable Triton; original pointwise expression for unsupported CUDA dtype/stride.",
+    "cache": "Fresh writable temporary Triton cache; no development cache or data dependency.",
+    "timing_result_sha256": "2f021fd5c31ccbfd38546c6a72c6aca75f3984813b6c3f97a3119888129d1f7b",
+    "preflight_sha256": "2ef68b7a8b4cda7d27d0594a12456d53b870cfe1d4ea542f080866aa0c65379f",
+    "validation_checks_sha256": "c0fff77823c3832a39c1edab82b2855c9f802607a1365d709a6fd2ae3a5f8638",
+    "relative_cold_process_reductions": [
+      0.2220669926201304,
+      0.23138175879302791
+    ],
+    "accuracy_unchanged": true
+  },
+  "runtime_asset_sha256": {
+    "kinetic.py": "6760f1643c009ff4cd8669b0b356221c6131aada6b7aba83f9d68b5d3d511f1b",
+    "infer.sh": "5b6f539cea50db9931e34e75e92e50a3f204761d81a6e49fd5a693ed00b0748b",
+    "pointwise_reference.py": "0d09718bf0ef69fbc84dffcb7565ce910bbad795402eaf9d60ce818763603cf5",
+    "density_transport.py": "333282ccf0670158e8e145adc051723a0486403b8d32424f0076f67050419cac",
+    "arena.py": "8698db7af606bd40d07a66e04729d556b091a4619b5edb245a36c10d7f4df57c",
+    "spectral.py": "d7ecb9104495b38f1cb5ef9ce0bd77a93e46f877a5437dcb1bce6dbe1d676267",
+    "weights.pt": "1d4d7fdf378298ee1a7435c66d9bc91d8d1ac64ebe2309ba3eb6e4d38fdd0975",
+    "coarse_weights.pt": "ad9a9996912c63eaaed7aa01423bc8598c9a8c966915b277ab64ce1774027dd3",
+    "momentum.py": "d3375847878444d5b291caefd750aeb3ed765061758683659a9ed1e29becd7c5",
+    "mean_model.py": "0a9838f53be95270a0e0c0cf9d0c835fe543c2e515e6b57f62272b92dc12b574",
+    "numerics.py": "4a6a9f7059b1470862ca89479e6c170e45926d2a82fce00cff27d65bb3c55ab5",
+    "make_bingham_table.py": "d2c8c99b3c00274a52c3a9aa8ba33aaef061780ab52b2ff300f97b04eac3c489",
+    "kernel.py": "35bd675f1d22c5231b828bb9c0359a68970d8e90452f4dde191b13700a0d0034",
+    "adjacent_cache.py": "8a261e24c8dddfd5bba5b77a6ab6913ebf659e5acd30bae6d5a3711e1c5cc2a4",
+    "launch.py": "d379c5838b78c1652ef676830639fed4346635ed2badca96d09dfe65e8f67e43",
+    "state_encoder_weights.pt": "e5d00d1e79d7e8d2b63f8a19f106a1e40f299f4308a6563cd84dc1768321ebbf",
+    "state_basis.py": "381a36274829cb3fbec00999bf64609f2347debd63d70cfc310ae6be2190f864",
+    "fused_ops.py": "80b98fd6affaf4e36d317225a16541fc33d9fb1e953a692a717adc580cc5b2b3",
+    "coarse_model.py": "9d7e6a47f0456412160a035ac0fc3acdcab10ef6e7332d46b6cb81b7435fced7",
+    "regularize.py": "7378d88b3ecf006daec5f66f14f083182842510523ba6263b116c55eef3a54a4",
+    "physical_cache.py": "0b3b7ae4a6941124fa032ad7520c8322cdb147a2ffc692ee5a0915d684fa3a92",
+    "predict.py": "d65ac5e825433f6c88e7a96503051f6df109a98d546003ed677a76eb365ae5f5",
+    "mean_weights.pt": "3b423a0afbb46bafc914d62daaf8611a1b30ae424b8c517d846cbb93d4d6578c",
+    "state_encoder_model.py": "cde68f632a03549638c41b134ca636fdfa6dadce392301facadfb8a4de7e1dfb",
+    "model.py": "b64996ecc051e69ab1ea5ef20c2eefa1316a7152d414d515c83f50d41d643e12",
+    "constraints.py": "a23aecfa786fcc50579a93f3210458d5e7f88c76ca555601cf5bc1c281bb067e",
+    "bingham_table.npy": "c15422efd9b5a805d02d54d983436d9852349315907371abd63971c11c18bd35",
+    "config.json": "f0488018e36e629fa4442b3d4eb2f5e398c2f39548bc78adac2273c7a879cf52"
+  },
+  "training_config_role": "Inherited configuration describes the fixed E0602k autoregressive main.",
+  "full_validation": {
+    "n_cases": 585,
+    "n_failed": 0,
+    "reward": 0.7859050316432782,
+    "groups": {
+      "ape2d": {
+        "n_datasets": 16,
+        "vrmse": 0.010231659948693987,
+        "reward": 0.9966846340517564
+      },
+      "pdearena/navier_stokes_2d": {
+        "n_datasets": 1,
+        "vrmse": 8.114316907195506e-05,
+        "reward": 1.0
+      },
+      "well/active_matter": {
+        "n_datasets": 1,
+        "vrmse": 0.08329974949050398,
+        "reward": 0.6931187682187674
+      },
+      "well/turbulent_radiative_layer_2D": {
+        "n_datasets": 1,
+        "vrmse": 0.4350606727655739,
+        "reward": 0.4538167243025888
+      }
+    },
+    "report_sha256": "dcb9f3bc2af0eecab7ea997cbfd8db3dcbe6d011965c8b63d3c1387466ed5b8a"
+  },
+  "serving_checks": {
+    "preflight_sha256": "6ebc75688baac3d220076cac951bf3d67b315dce8157d1c345cac76654c603c5",
+    "validation_repeat_cases": 15
+  },
+  "finalization": {
+    "selected_experiment": "E177, encoder update 1000",
+    "selection_basis": "Existing completed full585 validation and 15 exact serving repeat checks; best.json selection retained.",
+    "no_new_training_inference_or_evaluation": true,
+    "runtime_files_unchanged_from_selected_package": true,
+    "corrected_inherited_runtime_hashes": {
+      "state_encoder_weights.pt": {
+        "inherited": "0fc425a0cf92a0d25cc8beae5b2cb291cef63f56f6c17c7f9ebd84342e06848d",
+        "packaged": "e5d00d1e79d7e8d2b63f8a19f106a1e40f299f4308a6563cd84dc1768321ebbf"
+      },
+      "state_encoder_model.py": {
+        "inherited": "191980dbe7b1afe2972ba9749a520d781f28d0e30aa9fa6fc348cd74252ef6cb",
+        "packaged": "cde68f632a03549638c41b134ca636fdfa6dadce392301facadfb8a4de7e1dfb"
+      },
+      "kinetic.py": {
+        "inherited": "8ddd84aedf2b9ba0ad44e8110a45b0ddcb163115837c0b00edbcb93fbf57bad7",
+        "packaged": "6760f1643c009ff4cd8669b0b356221c6131aada6b7aba83f9d68b5d3d511f1b"
+      }
+    },
+    "original_manifest_sha256": "322c440b7917707c7a0bca18e2b28010f4d7d1e6200d8b99400c419c7bc3f2b5",
+    "historical_paths_in_manifest": "Training provenance only; runtime assets are package-local."
+  }
+}
