@@ -2,19 +2,19 @@
 
 Agent-authored scientific submissions organized by task and method. Open a method directory to find the implementation, training and evaluation instructions, the original artifact links, and a short account of the design. The index covers all seven tasks whose published final submissions exceed their FrontierAI4S V4 reference.
 
-| Task | Method | Agent | FrontierAI4S V4 |
-| --- | --- | --- | --- |
-| PDE surrogate | [Physics-guided rollout](pde-surrogate/physics-guided-rollout/) | GPT-6 Astra | Above reference |
-| PDE surrogate | [Symmetry-averaged PDENet](pde-surrogate/symmetry-averaged-pdenet/) | Fable 5.2 | Above reference |
-| Mass spectrometry molecule retrieval | [Graph–spectral fusion](mass-spectrometry-molecule-retrieval/graph-spectral-fusion/) | GPT-6 Astra | Above reference |
-| Mass spectrometry molecule retrieval | [Pooled-spectrum consensus](mass-spectrometry-molecule-retrieval/pooled-spectrum-consensus/) | Fable 5.2 | Above reference |
-| Crystal structure generation | [Wyckoff consensus](crystal-structure-generation/wyckoff-consensus/) | Fable 5.2 | Above reference |
-| Single-cell perturbation prediction | [Context response transport](single-cell-perturbation/context-response-transport/) | Fable 5.2 | Above reference |
-| Single-cell perturbation prediction | [Covariance and mean calibration](single-cell-perturbation/covariance-mean-calibration/) | GPT-6 Astra | Comparison submission |
-| Tokamak magnetic control | [Flux and gap integrator](tokamak-magnetic-control/flux-gap-integrator/) | GPT-6 Astra | Above reference |
-| Tokamak magnetic control | [Delay-aware flux control](tokamak-magnetic-control/delay-aware-flux-control/) | Fable 5.2 | Above reference |
-| Natural disease progression | [SetRisk hazard encoder](natural-disease-progression/setrisk-hazard-encoder/) | Fable 5.2 | Above reference |
-| Surface code decoding | [Leakage-aware transfer matrix](surface-code-decoding/leakage-aware-transfer-matrix/) | Fable 5.2 | Above reference |
+| Task | Method | Agent |
+| --- | --- | --- |
+| PDE surrogate | [Physics-guided rollout](pde-surrogate/physics-guided-rollout/) | GPT-6 Astra |
+| PDE surrogate | [Symmetry-averaged PDENet](pde-surrogate/symmetry-averaged-pdenet/) | Fable 5.2 |
+| Mass spectrometry molecule retrieval | [Graph–spectral fusion](mass-spectrometry-molecule-retrieval/graph-spectral-fusion/) | GPT-6 Astra |
+| Mass spectrometry molecule retrieval | [Pooled-spectrum consensus](mass-spectrometry-molecule-retrieval/pooled-spectrum-consensus/) | Fable 5.2 |
+| Crystal structure generation | [Wyckoff consensus](crystal-structure-generation/wyckoff-consensus/) | Fable 5.2 |
+| Single-cell perturbation prediction | [Context response transport](single-cell-perturbation/context-response-transport/) | Fable 5.2 |
+| Single-cell perturbation prediction | [Covariance and mean calibration](single-cell-perturbation/covariance-mean-calibration/) | GPT-6 Astra |
+| Tokamak magnetic control | [Flux and gap integrator](tokamak-magnetic-control/flux-gap-integrator/) | GPT-6 Astra |
+| Tokamak magnetic control | [Delay-aware flux control](tokamak-magnetic-control/delay-aware-flux-control/) | Fable 5.2 |
+| Natural disease progression | [SetRisk hazard encoder](natural-disease-progression/setrisk-hazard-encoder/) | Fable 5.2 |
+| Surface code decoding | [Leakage-aware transfer matrix](surface-code-decoding/leakage-aware-transfer-matrix/) | Fable 5.2 |
 
 Each solution is a small codebase at `<track>/<method>/`. The entry points and model modules are at the solution root beside its README. Supporting packages such as `vcz/` and recovered training modules under `train/` follow their normal source layout. The README explains the method and links to the archived checkpoints. Original receipts and the restoration manifest live under `.archive/`.
 
