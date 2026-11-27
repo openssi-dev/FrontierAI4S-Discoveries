@@ -2,6 +2,12 @@
 
 Claude Fable 5.2 built PDENet as a learned forecaster for two-dimensional fields across PDE families. Given four observed frames, it predicts blocks of future frames and feeds its own outputs back. Its main idea is to forecast multiple symmetry-equivalent views of each case and average them in the original coordinates.
 
+## Method architecture
+
+![Symmetry-averaged PDENet overview](architecture.svg)
+
+*Each valid view is forecast with the shared architecture and mapped back before averaging.*
+
 ## How the agent built it
 
 1. **Condition one architecture on the case.** The agent uses a ConvNeXt-style U-Net with attention at the coarsest resolution. The model gets the recent fields and their differences, along with the grid, boundary conditions and physical constants. The implementation chooses circular or zero padding independently along each axis and uses the metadata to modulate the network's features. See [case feature construction](core.py#L59-L112), [boundary padding](pdenet.py#L15-L29) and [the network](pdenet.py#L145).

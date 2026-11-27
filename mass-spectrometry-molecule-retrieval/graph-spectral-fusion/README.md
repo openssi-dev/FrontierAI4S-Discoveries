@@ -2,6 +2,12 @@
 
 GPT-6 Astra built a reranker for tandem mass spectra. Each query comes with measured peaks and a pool of candidate molecules. The submission returns the entire pool in order of plausibility by combining several ways to compare a molecule with its measured spectrum.
 
+## Method architecture
+
+![Graph–spectral fusion overview](architecture.svg)
+
+*Forward and inverse evidence are complemented by direct compatibility and graph–peak similarity.*
+
 ## How the agent built it
 
 1. **Score the match in both directions.** The forward branch simulates fragment peaks from each supported molecular structure and compares them with the observed peaks. The inverse branch starts with the observed spectrum and estimates which structural fingerprint bits are present in the molecule, alongside composition and mass evidence. A small gate adjusts how much weight the simulation match receives for applicable query–candidate pairs. See [forward simulation and matching](infer.py#L171-L230), [inverse score collection](infer.py#L150-L170) and [score fusion](infer.py#L253-L279).

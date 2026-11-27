@@ -2,6 +2,12 @@
 
 Claude Fable 5.2 built a crystal generator that proposes a chemical formula, samples several structures for that formula, and looks for a structure that comes up repeatedly. The task starts with a request for a set of crystals and ends with CIF files containing lattice parameters and atomic positions.
 
+## Method architecture
+
+![Wyckoff consensus overview](architecture.svg)
+
+*Multiple geometry samples for a fixed composition are grouped to select a recurring structure.*
+
 ## How the agent built it
 
 1. **Represent a crystal as a sequence.** The agent trained a decoder-only transformer from scratch on MP-20. Its training sequence starts with the elements and their counts, followed by a space group, symmetry sites, representative coordinates and lattice parameters. A Wyckoff site specifies a set of positions related by the space group's symmetry, so the model can predict one representative instead of listing every atom. See [the crystal tokenizer](tokens.py#L115-L142), [the transformer](model.py#L88) and [the training loss](train/train.py#L18-L43).

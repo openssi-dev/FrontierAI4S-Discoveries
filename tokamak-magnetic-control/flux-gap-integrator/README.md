@@ -2,6 +2,12 @@
 
 GPT-6 Astra built a feedback controller that estimates plasma shape from magnetic measurements and turns shape error into coil voltages. Its distinctive addition is bounded integral feedback on the inner and outer midplane gaps, the distances between the plasma boundary and the corresponding reference locations at the midplane.
 
+## Method architecture
+
+![Flux and gap integrator overview](architecture.svg)
+
+*A bounded gap-integral term supplements the feedback controller.*
+
 ## How the agent built it
 
 1. **Estimate the boundary from live magnetics.** A fixed fitted estimator reads sensor signals and measured currents. It reconstructs the poloidal flux in a compact basis, then decodes the target-relative boundary, X-points, current centroid and gap estimates used by the controller. See [the flux estimator](flux_runtime.py#L10-L57) and [the compact geometry decoder](compact_flux.py#L6).
