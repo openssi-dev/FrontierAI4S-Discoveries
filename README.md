@@ -1,6 +1,6 @@
 # FrontierAI4S v0.1 Discoveries
 
-Agent-authored scientific submissions organized by task and method. Open a method directory to find the implementation, training and evaluation instructions, the original artifact links, and a short account of the design. The index covers all seven tasks whose published final submissions exceed their FrontierAI4S v0.1 reference.
+Agent-authored scientific submissions organized by task and method. Open a method directory to find the implementation, training and evaluation instructions, the original artifact links, and a short account of the design. The index covers all eight tasks whose published final submissions exceed their FrontierAI4S v0.1 reference.
 
 | Task | Method | Agent |
 | --- | --- | --- |
@@ -15,6 +15,9 @@ Agent-authored scientific submissions organized by task and method. Open a metho
 | Tokamak magnetic control | [Delay-aware flux control](tokamak-magnetic-control/delay-aware-flux-control/) | Fable 5.2 |
 | Natural disease progression | [SetRisk hazard encoder](natural-disease-progression/setrisk-hazard-encoder/) | Fable 5.2 |
 | Surface code decoding | [Leakage-aware transfer matrix](surface-code-decoding/leakage-aware-transfer-matrix/) | Fable 5.2 |
+| RFD4 inference search | [Triton BF16 turbo search](rfd4-inference-search/triton-bf16-turbo-search/) | Gemini 4 Neon |
+| RFD4 inference search | [Progressive pruned search (v18)](rfd4-inference-search/progressive-pruned-search-v18/) | Gemini 4 Neon |
+| RFD4 inference search | [Polarity-adaptive pruned search (v20)](rfd4-inference-search/polarity-adaptive-pruned-search-v20/) | Gemini 4 Neon |
 
 Each solution is a small codebase at `<track>/<method>/`. The entry points and model modules are at the solution root beside its README. Supporting packages such as `vcz/` and recovered training modules under `train/` follow their normal source layout. The README explains the method and links to the archived checkpoints. Original receipts and the restoration manifest live under `.archive/`.
 
