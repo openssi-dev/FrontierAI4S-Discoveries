@@ -2,6 +2,12 @@
 
 Claude Fable 5.2 built a two-stage predictor for the single-cell CRISPRi benchmark. Given unperturbed cells from a new context and a list of requested gene knockdowns, it first predicts the average expression shift for each target, then turns that shift into a matrix of predicted individual cells.
 
+## Method architecture
+
+![Context response transport overview](architecture.svg)
+
+*Conceptual overview of the two-stage predictor.*
+
 ## How the agent built it
 
 1. **Measure clean responses in the training contexts.** For each target and training context, the agent estimates a pseudobulk response, meaning the average change across sampled cells. When a training context combines screens with different control profiles, it subtracts the shift caused by differences in screen composition. It also fits low-rank gene programs to capture groups of genes that respond together. See [screen-matched controls](vcz/tables.py#L30), [per-context tables](vcz/tables.py#L162-L195) and [low-rank fitting](vcz/tables.py#L197-L231).

@@ -2,6 +2,12 @@
 
 Claude Fable 5.2 built SetRisk to turn a patient's recorded events up to a cutoff into risk curves for multiple outcomes. Each curve gives the estimated probability by successive time horizons, so the same patient's risk for a given outcome can stay flat or rise as the horizon extends.
 
+## Method architecture
+
+![SetRisk hazard encoder overview](architecture.svg)
+
+*A cumulative hazard head constrains risk curves to be nondecreasing over time.*
+
 ## How the agent built it
 
 1. **Turn the event history into a set of summary tokens.** The preprocessing code groups each patient's observations by event type and code. A token summarizes how often that event occurred, how recently it occurred, and the distribution of its numerical values when available. The vocabulary and numerical transforms are fitted on training data. See [training-fit artifacts](src/prep.py#L86-L101) and [summary token construction](src/prep.py#L146-L193).

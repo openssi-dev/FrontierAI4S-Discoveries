@@ -2,6 +2,12 @@
 
 Claude Fable 5.2 built a molecule ranker that combines simulated fragments, fingerprints inferred from observed peaks, and evidence from related spectra. Each query provides a tandem mass spectrum and a candidate pool. The final submission returns a ranked list for each query.
 
+## Method architecture
+
+![Pooled-spectrum consensus overview](architecture.svg)
+
+*Consensus combines compatible observations rather than treating every measurement independently.*
+
 ## How the agent built it
 
 1. **Compare measured fragments to simulated fragments.** Five scratch-trained GLACIER models simulate the spectrum expected from each supported molecule under the instrument, adduct and collision-energy conditions. The ranker assigns predicted peaks to nearby observed peaks within an instrument-specific mass tolerance. Unmatched predicted intensity goes into a separate bin, so extra simulated peaks count against the match. See [forward simulation](infer.py#L312), [peak matching](infer.py#L409-L444) and [ensemble distance calculation](infer.py#L446).

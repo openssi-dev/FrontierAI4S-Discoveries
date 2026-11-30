@@ -2,6 +2,12 @@
 
 GPT-6 Astra built a hybrid forecaster for the PDE rollout task. It takes a short history of two-dimensional fields and case metadata, then predicts the fields at future times. A shared learned operator is the starting point, with numerical updates applied where the supplied equations and fields support them.
 
+## Method architecture
+
+![Physics-guided rollout overview](architecture.svg)
+
+*A learned forecast is supplemented or replaced by valid physical updates.*
+
 ## How the agent built it
 
 1. **Advance a window of fields one step at a time.** A neural operator reads the latest field history, identifies channels and boundary conditions from the case metadata, and predicts the next frame. It feeds that frame back for the next step. Separate networks forecast means, spatial profiles and coarse fields, which provide guidance and corrections at different scales. See [the learned operator](model.py#L59-L94) and [the autoregressive loop](predict.py#L20-L60).

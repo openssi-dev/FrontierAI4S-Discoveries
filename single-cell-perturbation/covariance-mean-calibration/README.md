@@ -2,6 +2,12 @@
 
 GPT-6 Astra built this comparison submission for the single-cell CRISPRi benchmark. Given basal cells and requested gene knockdowns, it estimates a target-specific expression shift and then adjusts the emitted cells so that their aggregate expression better matches that shift.
 
+## Method architecture
+
+![Covariance and mean calibration overview](architecture.svg)
+
+*Conceptual overview of the prediction and calibration stages.*
+
 ## How the agent built it
 
 1. **Adapt measured responses to the new cells.** For a target present in training, the method weights responses from different source contexts using their affinity to the new basal profile, including expression and gene coverage. It also uses the difference between source and query basal covariance to correct the downstream response while preserving the target's own knockdown. See [source weighting and correction](mixture.py#L67-L108) and [covariance transport](covariance.py#L18).

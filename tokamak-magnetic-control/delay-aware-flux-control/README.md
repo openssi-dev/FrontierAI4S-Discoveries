@@ -2,6 +2,12 @@
 
 Claude Fable 5.2 built a feedback controller that turns live magnetic measurements and a requested plasma shape into coil voltages. Its central addition is a way to detect when the measured vertical motion is consistent with a power-supply delay and switch to a controller designed for that delay.
 
+## Method architecture
+
+![Delay-aware flux control overview](architecture.svg)
+
+*The observer bank detects delay-consistent behavior and changes the feedback law.*
+
 ## How the agent built it
 
 1. **Reconstruct flux from the sensors.** The fitted low-rank estimator maps flux loops, magnetic pickups and measured currents to coefficients of a poloidal flux map. The first observation supplies a per-episode offset reference, and missing sensor channels are excluded when the estimator is built. The estimated field gives the controller geometric quantities such as the plasma boundary, midplane gaps and X-points. See [estimator construction](ctl.py#L365-L397) and [geometry recovery](ctl.py#L615-L706).

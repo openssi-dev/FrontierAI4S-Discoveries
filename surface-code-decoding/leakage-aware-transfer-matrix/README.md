@@ -2,6 +2,12 @@
 
 Claude Fable 5.2 built a decoder that estimates the probability of a logical error from a single run of a surface-code experiment. Its inputs are detection events across repeated measurement rounds and a detector error model, which describes what patterns different faults can produce.
 
+## Method architecture
+
+![Leakage-aware transfer matrix overview](architecture.svg)
+
+*Shot-dependent leakage evidence adapts priors; difficult distance-5 shots receive extra decoding.*
+
 ## How the agent built it
 
 1. **Adjust fault probabilities for each shot.** Leakage can make nearby detectors fire over several rounds. The agent runs a two-state hidden Markov model on the detector events to estimate when a qubit is likely to be in a high-error state. Those estimates become features that shift the prior log odds of nearby fault mechanisms. See [the hidden-state posterior](src/tmdec/leak.py#L56-L85), [mechanism features](src/tmdec/leak.py#L87) and [how the decoder uses them](src/tmdec/decoders.py#L263-L295).
