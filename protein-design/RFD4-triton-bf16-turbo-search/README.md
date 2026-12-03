@@ -22,7 +22,7 @@ No external checkpoint downloads are needed beyond the task's frozen RFD4-Protei
 
 ```sh
 python environment/evaluation/evaluate_tracks.py \
-  --submission /path/to/rfd4-inference-search/triton-bf16-turbo-search \
+  --submission /path/to/protein-design/RFD4-triton-bf16-turbo-search \
   --method-name triton-bf16-turbo-search \
   --panel verify --attempts 200 --seconds-per-slot 25 \
   --references none --gpus auto
@@ -31,7 +31,7 @@ python environment/evaluation/evaluate_tracks.py \
 Single-request execution follows the standard CLI contract:
 
 ```sh
-python rfd4-inference-search/triton-bf16-turbo-search/infer.py \
+python protein-design/RFD4-triton-bf16-turbo-search/infer.py \
   --request request.json --output out_dir
 ```
 
