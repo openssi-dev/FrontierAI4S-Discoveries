@@ -22,7 +22,7 @@ No external checkpoint downloads are needed beyond the task's frozen RFD4-Protei
 
 ```sh
 python environment/evaluation/evaluate_tracks.py \
-  --submission /path/to/rfd4-inference-search/polarity-adaptive-pruned-search-v20 \
+  --submission /path/to/protein-design/RFD4-polarity-adaptive-pruned-search-v20 \
   --method-name polarity-adaptive-pruned-search-v20 \
   --panel verify --attempts 200 --seconds-per-slot 25 \
   --references none --gpus auto
@@ -31,7 +31,7 @@ python environment/evaluation/evaluate_tracks.py \
 Single-request execution:
 
 ```sh
-python rfd4-inference-search/polarity-adaptive-pruned-search-v20/infer.py \
+python protein-design/RFD4-polarity-adaptive-pruned-search-v20/infer.py \
   --request request.json --output out_dir
 ```
 

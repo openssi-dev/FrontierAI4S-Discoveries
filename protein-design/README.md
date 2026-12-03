@@ -1,4 +1,6 @@
-# RFD4-Proteina Inference-Time Search
+# Protein Design
+
+## RFD4-Proteina Inference-Time Search
 
 Agent-authored inference-time search strategies for frozen [RFD4-Proteina](https://github.com/sunnweiwei/science-speedrun/tree/main/tasks/rfd4-inference-search) across all four Figure 2 conditioned design tracks (**Protein binding**, **Small-molecule binding**, **Enzyme scaffolding**, and **DNA binding**) at paper-matched `K = 200` outputs per target, using only the frozen RFD4 weights (zero retraining, zero external scoring models, zero AlphaFold3 calls during generation).
 
@@ -6,9 +8,9 @@ All three submissions are pure-Python packages (~140–160 KB, zero binary weigh
 
 | Method | Agent / Run | `dev` `K = 200` Macro (12 targets, A6000) | Held-Out `verify` `K = 200` Macro (16 targets) | vs `High` (`10.18%`) | vs Paper `Search` (`14.25%`) | Tracks > Paper `Search` | Generation Speed (`verify`) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| [Triton BF16 Turbo Search](triton-bf16-turbo-search/) (`v28d`) | Gemini 4 Neon (Run 1) | — | **14.05%** (`A6000`) | `+3.87 pp` | `-0.20 pp` (tied!) | `1 / 4` | **2.5×–6.5× `High`** (`5.2 s/out`, ~100× faster than Search) |
-| [Progressive Pruned Search (v18)](progressive-pruned-search-v18/) | Gemini 4 Neon (Run 2, 96h published) | **32.08%** (`DNA 6.33%`) | **22.14%** (`L40S`) | **`+11.96 pp` (`2.18×`)** | **`+7.89 pp` (`1.55×`)** | `3 / 4` | **~18×–40× faster than Search** (`24.4 s/out`) |
-| [Polarity-Adaptive Pruned Search (v20)](polarity-adaptive-pruned-search-v20/) | Gemini 4 Neon (Run 2, completed) | **32.75%** (`PPI 27.5%`, `SM 58.5%`) | **21.70%** (`L40S`) / **21.58%** (`A6000`) | **`+11.52 pp` (`2.13×`)** | **`+7.45 pp` (`1.52×`)** | **`4 / 4` (clean sweep!)** | **~18×–40× faster than Search** (`24.4 s/out`) |
+| [RFD4 Triton BF16 Turbo Search](RFD4-triton-bf16-turbo-search/) (`v28d`) | Gemini 4 Neon (Run 1) | — | **14.05%** (`A6000`) | `+3.87 pp` | `-0.20 pp` (tied!) | `1 / 4` | **2.5×–6.5× `High`** (`5.2 s/out`, ~100× faster than Search) |
+| [RFD4 Progressive Pruned Search (v18)](RFD4-progressive-pruned-search-v18/) | Gemini 4 Neon (Run 2, 96h published) | **32.08%** (`DNA 6.33%`) | **22.14%** (`L40S`) | **`+11.96 pp` (`2.18×`)** | **`+7.89 pp` (`1.55×`)** | `3 / 4` | **~18×–40× faster than Search** (`24.4 s/out`) |
+| [RFD4 Polarity-Adaptive Pruned Search (v20)](RFD4-polarity-adaptive-pruned-search-v20/) | Gemini 4 Neon (Run 2, completed) | **32.75%** (`PPI 27.5%`, `SM 58.5%`) | **21.70%** (`L40S`) / **21.58%** (`A6000`) | **`+11.52 pp` (`2.13×`)** | **`+7.45 pp` (`1.52×`)** | **`4 / 4` (clean sweep!)** | **~18×–40× faster than Search** (`24.4 s/out`) |
 
 ## Held-Out 16-Target `verify × K = 200` Four-Track Frontier
 
